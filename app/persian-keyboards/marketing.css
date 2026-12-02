@@ -2,6 +2,7 @@
 .persian-banner-intro { display: grid; gap: 7px; }
 .persian-banner-intro > span { width: fit-content; font: 600 25px/1.6 "Persian Ink Vazirmatn", Tahoma, sans-serif; }
 .persian-banner-intro > a { color: var(--muted); font-size: 12px; }
+.persian-banner-intro > p { margin: 0; color: var(--copy); font-size: 13px; }
 .persian-banner-links { display: flex; align-items: center; gap: 24px; }
 .persian-banner-links > a { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
 .persian-banner-links > a > span { font-size: 11px; color: var(--muted); font-weight: 400; }

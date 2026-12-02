@@ -1,9 +1,10 @@
 export default function PersianAppsBanner() {
   return (
-    <aside className="persian-apps-banner" aria-label="Persian keyboards by NeuralInt">
+    <aside className="persian-apps-banner" aria-label="Persian tools and research by NeuralInt">
       <div className="persian-banner-intro">
-        <span lang="fa" dir="rtl">فارسی، درست و حسابی</span>
+        <span lang="fa" dir="rtl">تایپوگرافی درست فارسی</span>
         <a href="/persian-keyboards/">Persian keyboards for iPhone &amp; iPad <span aria-hidden="true">↗</span></a>
+        <p>Persian reasoning models are coming soon.</p>
       </div>
       <nav className="persian-banner-links" aria-label="Persian apps">
         <a href="/apps/persian-swipe/">Persian Swipe <span>Swipe &amp; tap</span></a>

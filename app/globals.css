@@ -1674,6 +1674,7 @@ a {
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 1.03;
+  overflow-wrap: anywhere;
 }
 
 .legal-lede {
@@ -1761,7 +1762,7 @@ a {
 
 .legal-section {
   display: grid;
-  grid-template-columns: minmax(170px, 0.58fr) minmax(0, 1.42fr);
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr);
   gap: 34px;
   padding: 32px 0 36px;
   border-bottom: 1px solid var(--line);
@@ -1775,6 +1776,7 @@ a {
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 .legal-copy {
@@ -2129,7 +2131,7 @@ a {
   }
 
   .legal-heading h1 {
-    font-size: clamp(52px, 16vw, 78px);
+    font-size: clamp(36px, 11vw, 78px);
   }
 
   .apps-heading h1 { font-size: clamp(40px, 11vw, 64px); }
@@ -2308,7 +2310,20 @@ a {
 .site-mobile-menu summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; padding: 11px 17px; font-size: 13px; }
 .site-mobile-menu summary::-webkit-details-marker { display: none; }
 .site-mobile-menu summary:focus-visible, .site-mobile-menu a:focus-visible { outline: 2px solid #c5a968; outline-offset: 3px; }
-.site-mobile-menu-panel { position: absolute; top: calc(100% + 8px); right: 0; width: min(360px, calc(100vw - 32px)); padding: 20px 24px; background: var(--paper); border: 1px solid var(--line); z-index: 50; }
+.site-mobile-menu-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  inline-size: min(360px, 100%);
+  max-block-size: calc(100vh - 88px);
+  max-block-size: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  z-index: 50;
+}
 .site-mobile-menu-links { display: grid; }
 .site-mobile-menu-links a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
 @media (hover: hover) { .site-mobile-menu-links a:hover { color: var(--blue); } }
@@ -2339,7 +2354,7 @@ a {
 /* Portfolio cards keep product identity and destination actions together. */
 .current-project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
@@ -2442,20 +2457,21 @@ a {
   text-transform: uppercase;
 }
 .current-project-body p { margin: 0; color: var(--copy); font-size: 15px; line-height: 1.6; }
-@media (max-width: 900px) { .current-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) {
-  .current-project-grid { grid-template-columns: 1fr; }
-  .current-project-card { gap: 16px; padding: 24px; }
-  .current-project-mark img { width: 64px; height: 64px; border-radius: 15px; }
-}
-@media (min-width: 1101px) {
-  .current-project-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .current-project-card { grid-column: span 3; }
-  .current-project-card:nth-child(n + 5) { grid-column: span 4; }
+@media (max-width: 1100px) {
+  .current-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 621px) and (max-width: 1100px) {
-  .current-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .current-project-grid > .current-project-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); align-items: start; }
+  .current-project-grid > .current-project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (max-width: 620px) {
+  .current-project-grid { grid-template-columns: minmax(0, 1fr); }
+  .current-project-card { gap: 16px; padding: 24px; }
+  .current-project-mark img { width: 64px; height: 64px; border-radius: 15px; }
 }
 
 .portfolio-book {

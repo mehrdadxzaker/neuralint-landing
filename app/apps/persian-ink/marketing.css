@@ -55,7 +55,7 @@
 .pi-hero h1 { font-size: clamp(67px, 7vw, 104px); line-height: 1.015; color: var(--pi-ink); }
 .pi-hero h1 em { color: var(--pi-accent); font-weight: 700; white-space: nowrap; }
 .pi-lede { max-width: 490px; margin-top: 24px !important; font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-size: 22px; line-height: 1.4; letter-spacing: -.01em; }
-.pi-hero-figure { position: relative; min-width: 0; align-self: center; width: calc(100% + max(120px, (100vw - 1280px) / 2 + 72px)); }
+.pi-hero-figure { position: relative; min-width: 0; align-self: center; width: calc(100% + clamp(32px, (100vw - 1440px) / 2, 120px)); }
 .pi-lettering { color: var(--pi-ink); font-family: "Persian Ink Vazirmatn", Tahoma, sans-serif; font-size: clamp(30px, 3.2vw, 46px); font-weight: 800; line-height: 1.55; text-align: left; margin-top: 18px !important; }
 .pi-lettering::after { content: ""; display: block; width: 70px; margin: 12px auto 0 0; border-bottom: 3px solid var(--pi-accent); }
 .pi-product-stage { position: relative; }

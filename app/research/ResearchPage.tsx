@@ -86,20 +86,9 @@ export default function ResearchPage() {
       <div className="shell">
         <PersianAppsBanner />
         <section className="hero">
-          <div>
-            <p className="eyebrow">
-              Independent AI research · San Francisco + Chicago
-            </p>
-            <h1>
-              Reinforcement learning environments for <em>AI agents.</em>
-            </h1>
-          </div>
+          <h1>Reasoning models</h1>
           <div className="hero-copy">
-            <p>
-              We build and study reinforcement learning environments for software,
-              terminal, and web agents. Our research focuses on resettable tasks,
-              observable state, trustworthy verification, and recovery from failure.
-            </p>
+            <p>We’re building AI models that learn from experience and improve their own reasoning.</p>
             <div className="button-row">
               <a className="button primary" href="#programs">
                 Current focus

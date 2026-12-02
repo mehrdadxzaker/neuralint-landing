@@ -1,12 +1,12 @@
 .persian-apps-banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .persian-banner-intro { display: grid; gap: 7px; }
-.persian-banner-intro > span { width: fit-content; font: 600 25px/1.6 "Persian Ink Vazirmatn", Tahoma, sans-serif; }
+.persian-banner-intro > span { width: fit-content; font-size: 25px; font-weight: 600; line-height: 1.6; }
 .persian-banner-intro > a { color: var(--muted); font-size: 12px; }
 .persian-banner-intro > p { margin: 0; color: var(--copy); font-size: 13px; }
 .persian-banner-links { display: flex; align-items: center; gap: 24px; }
 .persian-banner-links > a { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
 .persian-banner-links > a > span { font-size: 11px; color: var(--muted); font-weight: 400; }
-.persian-banner-links > .persian-language-link { padding: 12px 15px; background: var(--acid); color: var(--dark-text); border-radius: 2px; font-family: "Persian Ink Vazirmatn", Tahoma, sans-serif; }
+.persian-banner-links > .persian-language-link { padding: 12px 15px; background: var(--acid); color: var(--dark-text); border-radius: 2px; }
 .persian-apps-banner a:focus-visible, .keyboard-site a:focus-visible, .keyboard-site summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 .persian-crosslink { padding-block: 20px 40px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .persian-crosslink a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }

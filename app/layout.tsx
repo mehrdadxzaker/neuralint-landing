@@ -12,22 +12,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Reasoning models | Neural Intelligence Labs";
+const siteDescription =
+  "Neural Intelligence Labs is building AI models that learn from experience and improve their own reasoning.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://neuralint.io"),
   title: {
-    default: "AI Agent RL Environments | Neural Intelligence Labs",
+    default: siteTitle,
     template: "%s · Neural Intelligence Labs",
   },
-  description:
-    "Neural Intelligence Labs researches reinforcement learning environments, planning, and verification for software, terminal, and web agents.",
+  description: siteDescription,
   icons: {
     icon: "/neuralint-favicon-lamassu.png",
     shortcut: "/neuralint-favicon-lamassu.png",
   },
   openGraph: {
-    title: "AI Agent RL Environments | Neural Intelligence Labs",
-    description:
-      "Research on reinforcement learning environments, planning, and verification for software, terminal, and web agents.",
+    title: siteTitle,
+    description: siteDescription,
     type: "website",
     siteName: "Neural Intelligence Labs",
     images: [
@@ -41,9 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Agent RL Environments | Neural Intelligence Labs",
-    description:
-      "Research on reinforcement learning environments, planning, and verification for software, terminal, and web agents.",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/og.webp"],
   },
 };
@@ -66,7 +67,7 @@ export default function RootLayout({
             name: "Neural Intelligence Labs",
             alternateName: "NeuralInt",
             url: "https://neuralint.io/",
-            description: "A research lab and product studio building focused apps and reinforcement learning environments for AI agents.",
+            description: "A research lab and product studio building AI reasoning models and apps for everyday use.",
             logo: "https://neuralint.io/neuralint-logo-lamassu-transparent.webp",
             email: "mehrdadz@neuralint.io",
             contactPoint: {

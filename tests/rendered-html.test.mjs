@@ -29,8 +29,12 @@ test("server-renders the research and maker portfolio", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /AI Agent RL Environments \| Neural Intelligence Labs/);
-  assert.match(html, /Reinforcement learning environments for/);
+  assert.match(html, /<title>Reasoning models \| Neural Intelligence Labs<\/title>/);
+  assert.match(html, /<h1>Reasoning models<\/h1>/);
+  assert.match(html, /We’re building AI models that learn from experience and improve their own reasoning\./);
+  assert.doesNotMatch(html, /Independent AI research/i);
+  assert.match(html, /<span>Proper Persian typography<\/span>/);
+  assert.match(html, /Persian reasoning models are coming soon\./);
   assert.match(html, /Maker(?:&apos;|&#x27;|')s portfolio/i);
   assert.match(html, /San Francisco \+ Chicago/);
   assert.match(html, /aria-label="Dark mode"/);

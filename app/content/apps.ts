@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { persianInkRelease } from "../apps/persian-ink/release";
 
 export const siteOrigin = "https://neuralint.io";
-export type AppSlug = "ava" | "persian-ink" | "persian-swipe" | "trailhead" | "lady" | "linkedfull";
+export type AppSlug = "ava" | "persian-ink" | "persian-swipe" | "trailhead" | "lady" | "linkedfull" | "scrub";
 export type AppInfo = {
   slug: AppSlug;
   name: string;
@@ -138,6 +138,34 @@ export const apps: AppInfo[] = [
       { question: "Does virtual try-on guarantee fit?", answer: "No. It is a visual preview. Check the retailer's measurements, size information, and return terms before purchasing." },
     ], hasLocalPolicies: true, hasReviewGuide: false,
   },
+  {
+    slug: "scrub", name: "Scrub", listingName: "Scrub for AI Agents",
+    accentLabel: "The scrub your mac is thirsty for working with AI",
+    description: "A Mac menu bar utility for cleaning up after AI projects. Scrub verified AI cache leftovers, find large files in folders you choose, and see memory use and listening TCP ports. Everything runs locally on your Mac.",
+    category: "UtilitiesApplication", operatingSystem: "macOS 14.0 or later",
+    schemaType: "SoftwareApplication", image: "/apps/scrub/app-icon.png", storeUrl: "",
+    available: false, price: 2.99, availabilityStatus: "testing",
+    availabilityLabel: "Mac App Store release in preparation",
+    pricing: "Planned U.S. Mac App Store price is $2.99 as a one-time purchase. Local App Store prices may vary.",
+    requirements: "macOS 14 or later. Choose which folders Scrub can inspect. Cleanup is available for supported cache locations you authorize.",
+    features: [
+      "Find large files in folders you choose",
+      "Scrub verified AI cache leftovers with a recovery window",
+      "See memory use and listening TCP ports from the menu bar",
+      "Process storage and system readings locally on your Mac",
+    ],
+    steps: [
+      "Open Scrub from Applications, then click the brush in the menu bar.",
+      "Use Scrub settings to choose folders you want to inspect.",
+      "Click Scrub to check resources and stage verified cache files for recovery.",
+    ],
+    questions: [
+      { question: "What can Scrub clean?", answer: "Scrub stages verified cache files in supported locations. Large files in the storage inventory are listed for you to review." },
+      { question: "Can I recover a staged cache?", answer: "You can restore an eligible file for at least three days. Open Cache files and look under In recovery while the owning app is closed." },
+      { question: "Do I need an account?", answer: "Scrub runs locally on your Mac and requires no Scrub account." },
+    ],
+    hasLocalPolicies: true, hasReviewGuide: false,
+  },
 ];
 
 export function getApp(slug: AppSlug): AppInfo {
@@ -156,6 +184,7 @@ export function appMetadata(app: AppInfo): Metadata {
     trailhead: "Trailhead — Focus Timer & Screen Time App Blocker",
     lady: "Lady — Family Routine Reminders & Speaker Announcements",
     linkedfull: "LinkedFull — AI Fashion Search & Virtual Try-On",
+    scrub: "Scrub for AI Agents — Local Mac Cleanup",
   };
   const title = titles[app.slug];
   const searchDescriptions: Partial<Record<AppSlug, string>> = {

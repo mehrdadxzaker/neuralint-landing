@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { AppLegalPage, AppPageLinks, LegalSection } from "../../../components/AppLegalPage";
+import { getApp } from "../../../content/apps";
+
+const app = getApp("scrub");
+export const metadata: Metadata = {
+  alternates: { canonical: "/apps/scrub/privacy/" },
+  title: "Scrub for AI Agents Privacy Policy",
+  description: "How Scrub for AI Agents handles local system readings, folder access, cache recovery, and support correspondence.",
+};
+
+const sections = [
+  { id: "on-device", label: "Processing on your Mac" },
+  { id: "folder-access", label: "Folder access and recovery" },
+  { id: "support", label: "Support correspondence" },
+];
+
+export default function ScrubPrivacyPage() {
+  return <AppLegalPage app={app} eyebrow="Scrub · Privacy" title="Scrub for AI Agents Privacy Policy"
+    lede="Scrub processes resource readings and cleans supported caches locally on your Mac."
+    updated="December 8, 2026" sections={sections}>
+    <LegalSection id="on-device" title="Processing on your Mac">
+      <p>Scrub processes storage sizes, tracked file and folder names, running app information, memory readings,
+        and listening local TCP port readings. The readings stay on your Mac. Scrub requires no account.</p>
+      <p>Scrub stores the latest report, approved folder permissions, and recovery records in its local app container.</p>
+    </LegalSection>
+    <LegalSection id="folder-access" title="Folder access and recovery">
+      <p>You choose which folders Scrub can access. Scrub checks storage in those folders and cleans verified files
+        in supported cache locations. Select <strong>Forget folder access</strong> in Scrub’s settings to remove the grants.
+        You can grant access again to inspect the folders or restore eligible cache files.</p>
+      <p>Scrub keeps staged cache files recoverable for at least three days. Eligible caches may be removed automatically
+        after that window. Staged files occupy storage until removal finishes.</p>
+    </LegalSection>
+    <LegalSection id="support" title="Support correspondence">
+      <p>If you email <a href="mailto:mehrdadz@neuralint.io?subject=Scrub%20privacy">mehrdadz@neuralint.io</a>,
+        we use the information you send to respond to your request. Keep private file contents and account credentials
+        out of support messages.</p>
+      <AppPageLinks app={app} />
+    </LegalSection>
+  </AppLegalPage>;
+}

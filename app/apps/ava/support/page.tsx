@@ -6,21 +6,22 @@ const app = getApp("ava");
 export const metadata: Metadata = {
   alternates: { canonical: "/apps/ava/support/" },
   title: "Avā Support",
-  description: "Get help with Persian dictation, file and live captions, recognition setup, and App Store purchases in Avā for Mac.",
+  description: "Get help with Persian dictation, captions, dubbing, model setup, and App Store subscriptions in Avā for Mac.",
 };
 
 const sections = [
   { id: "setup", label: "Set up recognition" },
   { id: "dictation", label: "Record dictation" },
   { id: "captions", label: "File and live captions" },
-  { id: "access", label: "Trial and purchases" },
+  { id: "dubbing", label: "Dubbing" },
+  { id: "access", label: "Trial and subscriptions" },
   { id: "contact", label: "Get help" },
 ];
 
 export default function AvaSupportPage() {
   return <AppLegalPage app={app} eyebrow="Avā · Support" title="Avā Support"
-    lede="Get help with Persian dictation and captions on your Mac."
-    updated="November 24, 2026" sections={sections}>
+    lede="Get help with Persian dictation, captions, and dubbing on your Mac."
+    updated="December 11, 2026" sections={sections}>
     <LegalSection id="setup" title="Set up Persian recognition">
       <p>Avā requires a Mac with Apple silicon and macOS 26 or later. Open <strong>Setup &amp; access</strong>,
         connect to the internet, and choose <strong>Download models</strong> to install the Persian Whisper model.
@@ -45,10 +46,17 @@ export default function AvaSupportPage() {
       <p>Choose <strong>Stop</strong> when you finish listening. Review the caption text before copying it or exporting it
         as text, SRT, or WebVTT. Exported times are relative to the start of capture.</p>
     </LegalSection>
-    <LegalSection id="access" title="Trial, purchase, and restore">
-      <p>In <strong>Setup &amp; access</strong>, choose <strong>Start 3-day trial</strong> or the one-time full access purchase.
-        Apple shows the applicable terms before confirmation. After the trial, you can still work with existing projects
-        and export completed work.</p>
+    <LegalSection id="dubbing" title="Dub a video or app audio">
+      <p>In <strong>Dubbing</strong>, choose <strong>Video file</strong> to import a Persian video, review its English
+        script, and export a dubbed MP4 on your Mac.</p>
+      <p><strong>Live app audio</strong> and <strong>Watch dubbed</strong> use your OpenAI project key.
+        Avā asks before sending selected audio and related text to OpenAI, which bills usage to your project.
+        You can remove the key in Dubbing. <a href="/apps/ava/privacy/#cloud-dubbing">Cloud dubbing privacy details</a>.</p>
+    </LegalSection>
+    <LegalSection id="access" title="Trial, subscription, and restore">
+      <p>Open <strong>Setup &amp; access</strong> to view subscriptions. Eligible subscribers can start a three-day free trial.
+        Apple shows the price and renewal terms before you confirm. After a trial or subscription ends, you can still edit
+        existing projects and export completed work.</p>
       <p>If Avā does not recognize a purchase, choose <strong>Restore Purchases</strong> in <strong>Setup &amp; access</strong>
         and use the Apple Account you used to buy it. Follow the access status in Avā if a purchase check is pending.
         If the initial App Store check is unavailable, check your internet connection and Apple Account sign-in,

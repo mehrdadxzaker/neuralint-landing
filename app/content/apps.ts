@@ -32,26 +32,27 @@ export type AppInfo = {
 export const apps: AppInfo[] = [
   {
     slug: "ava", name: "Avā", listingName: "Avā",
-    accentLabel: "Persian dictation and captions",
-    description: "Turn speech into editable Persian text, caption an audio or video file, and follow live captions for a Mac app you choose. Speech recognition runs on your Mac after model setup.",
+    accentLabel: "Persian dictation, captions, and dubbing",
+    description: "Turn speech into editable Persian text, make captions, or give a Persian video an English soundtrack. Dictation and captions run on your Mac after model setup.",
     category: "ProductivityApplication", operatingSystem: "macOS 26 or later on a Mac with Apple silicon",
     schemaType: "SoftwareApplication", image: "/apps/ava/app-icon.png", storeUrl: "",
     available: false, availabilityStatus: "testing", availabilityLabel: "App Store release in preparation", price: 0,
-    pricing: "The planned release includes a free 72-hour trial and an optional one-time unlock. The trial starts when you choose to begin it and has no automatic charge.",
+    pricing: "The planned U.S. monthly subscription is $9.99. Eligible subscribers get a free three-day trial. Apple shows the local price and renewal terms before you confirm.",
     requirements: "A Mac with Apple silicon and macOS 26 or later. Model setup, purchases, and restoration need internet access. Available memory and storage can limit processing. Dictation recordings are limited to 29 seconds.",
     features: [
       "Record Persian dictation, listen back, edit the transcription, and copy or export the reviewed text.",
       "Import audio or video, edit caption text and timing, and export a transcript, SRT, WebVTT, or captions on supported videos.",
       "Follow live captions from Google Chrome or another Mac app selected through the macOS picker.",
+      "Dub a Persian video into English on your Mac. Optional cloud dubbing uses your own OpenAI project key.",
       "Save projects containing your media, text revisions, and captions to return to later.",
     ],
     steps: [
       "Open Setup & access and download the Persian speech recognition model from Apple.",
-      "Finish model setup, then choose the free 72-hour trial or optional one-time unlock.",
+      "Finish model setup, then choose a subscription or start the three-day trial if Apple shows you are eligible.",
       "Record dictation, import a file for captions, or listen to a Mac app. Review the result before saving or exporting.",
     ],
     questions: [
-      { question: "Where is speech processed?", answer: "Recognition runs on your Mac after you download the Persian model from Apple. Avā requires no separate account." },
+      { question: "Where is speech processed?", answer: "Dictation and captions run on your Mac after you download the Persian model from Apple. If you use cloud dubbing, Avā asks before sending selected audio and related text to OpenAI." },
       { question: "Which audio is included in live captions?", answer: "Avā listens to the Mac app you select. Other audible tabs or windows in that app can contribute audio. The microphone stays off." },
     ], hasLocalPolicies: true, hasReviewGuide: false,
   },

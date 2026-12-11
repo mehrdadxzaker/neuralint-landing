@@ -6,11 +6,12 @@ const app = getApp("ava");
 export const metadata: Metadata = {
   alternates: { canonical: "/apps/ava/privacy/" },
   title: "Avā Privacy Policy",
-  description: "How Avā for Mac handles speech and caption content, Apple model downloads and purchases, optional diagnostics, and support correspondence.",
+  description: "How Avā for Mac handles local speech, optional OpenAI dubbing, model delivery, purchases, and support.",
 };
 
 const sections = [
   { id: "content", label: "Speech and projects" },
+  { id: "cloud-dubbing", label: "Optional OpenAI dubbing" },
   { id: "apple", label: "Models and Apple services" },
   { id: "diagnostics", label: "Local diagnostics" },
   { id: "retention", label: "Retention and sharing" },
@@ -19,11 +20,12 @@ const sections = [
 
 export default function AvaPrivacyPage() {
   return <AppLegalPage app={app} eyebrow="Avā · Privacy" title="Avā Privacy Policy"
-    lede="This policy covers dictation and captions in Avā for Mac."
-    updated="November 24, 2026" sections={sections}>
+    lede="This policy covers speech tools and optional cloud dubbing in Avā for Mac."
+    updated="December 11, 2026" sections={sections}>
     <LegalSection id="content" title="Speech and project content">
-      <p>Avā processes dictation and captions on your Mac. Recordings, imported media, transcripts,
-        and captions stay on your Mac until you choose to share or sync them. Avā requires no separate account.</p>
+      <p>Avā processes dictation, captions, and Persian-to-English video dubbing on your Mac.
+        Recordings, imported media, transcripts, and captions stay on your Mac until you share them,
+        save them to a synced location, or turn on optional cloud dubbing. Avā requires no separate account.</p>
       <p>Avā uses the microphone when you start dictation and grant macOS permission. You can revoke that
         permission in System Settings. You choose which media files and project folders Avā can access.</p>
       <p>For live captions, Avā uses macOS screen and system audio recording access to listen to the app you choose,
@@ -33,6 +35,18 @@ export default function AvaPrivacyPage() {
         Saved projects may contain copies of imported media, text revisions, caption timing, or audio in the folder you choose.
         Exporting, copying, emailing, or saving to a synced folder can make content available to the chosen service
         under that service&apos;s terms.</p>
+    </LegalSection>
+    <LegalSection id="cloud-dubbing" title="Optional dubbing with OpenAI">
+      <p>Live app audio dubbing and Watch dubbed ask your permission before sending audio to OpenAI.
+        If you choose <strong>Send audio and dub</strong>, Avā sends the selected audio, transcribed speech,
+        and related text such as prior lines or your custom vocabulary to OpenAI to create captions and translated narration.
+        Live app audio can include other audible tabs and windows from the app you select. A video file&apos;s picture stays on your Mac.</p>
+      <p>OpenAI receives your project key to authorize the requests and bills usage to your OpenAI project.
+        Avā stores the key in macOS Keychain. You can stop dubbing in Avā or remove the key in Dubbing
+        to prevent future cloud sessions.</p>
+      <p>OpenAI handles audio and text under the terms and data controls for your project.
+        Retention depends on the API and your project settings. Review OpenAI&apos;s controls for retention and deletion.
+        {" "}<a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a>.</p>
     </LegalSection>
     <LegalSection id="apple" title="Models and Apple services">
       <p>Avā downloads the Persian recognition model through Apple&apos;s hosted asset service. Downloads and updates

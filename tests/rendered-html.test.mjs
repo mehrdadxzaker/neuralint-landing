@@ -309,7 +309,8 @@ test("Avā exposes support and privacy for its first Mac release", async () => {
   const product = await (await render("/apps/ava")).text();
   assert.match(product, /App Store release in preparation/);
   assert.match(product, /macOS 26/);
-  assert.match(product, /72-hour trial/);
+  assert.match(product, /\$9\.99/);
+  assert.match(product, /three-day trial/);
   assert.doesNotMatch(product, /Download Avā on the App Store/);
 
   const catalog = await (await render("/apps/catalog.json")).json();
@@ -329,5 +330,7 @@ test("Avā exposes support and privacy for its first Mac release", async () => {
   assert.equal(privacy.status, 200);
   const privacyPage = await privacy.text();
   assert.match(privacyPage, /system audio recording access/);
+  assert.match(privacyPage, /Send audio and dub/);
+  assert.match(privacyPage, /OpenAI API data controls/);
   assert.match(privacyPage, /mailto:mehrdadz@neuralint.io/);
 });

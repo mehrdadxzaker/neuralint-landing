@@ -14,6 +14,15 @@ const modelFamilies = [
     task: "Financial question answering",
     persianName: "داراب",
     description: "Answers Persian questions about financial tables and report excerpts supplied in the prompt.",
+    dataset: { name: "Persian TAT-QA", url: "https://huggingface.co/datasets/mzakersh/Persian-TAT-QA" },
+    training: "Full-weight supervised fine-tuning of Gemma 2 2B IT, first on FinQA and then for one epoch on 12,621 Persian TAT-QA training conversations. Questions are in Persian; much of the supporting financial evidence is in English.",
+    intendedUse: "Supply the relevant financial table or report passage and ask a question in Persian. The model is intended to answer from the supplied evidence, not to look up current figures or replace financial review.",
+    evaluation: {
+      score: "18/40 vs. 5/40",
+      metric: "Strict answers with required units and scale",
+      context: "Original Darab checkpoint versus its immediate FinQA parent on 40 Persian development prompts used for validation. With context-supported units and acceptable paraphrases, the scores were 23/40 versus 15/40; arithmetic alone was 7/20 versus 6/20.",
+    },
+    limitations: "The model can select the right numbers and still miscalculate. The evaluation was small and does not establish performance on independent financial documents. Verify calculations and units before relying on an answer.",
     variants: [
       { repo: "Darab-2B" },
       { repo: "Darab-2B-MLX-8bit" },
@@ -25,6 +34,15 @@ const modelFamilies = [
     task: "Persian copyediting",
     persianName: "گناوه",
     description: "Rewrites formal Persian into clearer, contemporary Farsi Sare while aiming to preserve meaning and tone.",
+    dataset: { name: "Farsi-Sare", url: "https://huggingface.co/datasets/mzakersh/Farsi-Sare" },
+    training: "Full-weight supervised fine-tuning of Gemma 2 2B IT for one epoch on 12,000 synthetic Farsi-Sare conversations. The released checkpoint was selected after 6,000 training updates.",
+    intendedUse: "Supply a Persian passage for copyediting into contemporary Farsi Sare. The model aims to keep the original meaning and tone, and may leave suitable text unchanged.",
+    evaluation: {
+      score: "35/40 vs. 20/40",
+      metric: "Meaning preserved",
+      context: "Original Genave checkpoint versus unmodified Gemma 2 2B IT on 40 synthetic test passages, scored by model reviewers. Outputs met both the meaning and style criteria on 17/40 versus 4/40 passages.",
+    },
+    limitations: "The model may miss needed edits or change the meaning, including conditions in procedural text. Performance on naturally occurring Persian writing is unmeasured. Review important edits against the original.",
     variants: [
       { repo: "Genave-2B" },
       { repo: "Genave-2B-MLX-8bit" },
@@ -175,6 +193,24 @@ export default function ResearchPage() {
                       </li>
                     ))}
                   </ul>
+                  <details className="model-details">
+                    <summary>Read the model card<span className="sr-only"> for {family.name}</span></summary>
+                    <div className="model-details-content">
+                      <h4>Intended use</h4>
+                      <p>{family.intendedUse}</p>
+                      <h4>Base model &amp; training</h4>
+                      <p>{family.training} <a href={family.dataset.url}>{family.dataset.name} dataset</a>.</p>
+                      <h4>Evaluation</h4>
+                      <p><strong>{family.evaluation.score}</strong> · {family.evaluation.metric}</p>
+                      <p>{family.evaluation.context} These comparisons are for the original checkpoints, not the 8-bit builds.</p>
+                      <h4>Limitations</h4>
+                      <p>{family.limitations}</p>
+                      <h4>Run locally &amp; license</h4>
+                      <p>With MLX-LM installed on Apple silicon, try the 8-bit release:</p>
+                      <pre><code>{`mlx_lm.chat --model mzakersh/${family.variants[1].repo}`}</code></pre>
+                      <p>The weights are distributed under the <a href="https://gemma.ai/resources/terms/">Gemma Terms of Use</a>. See the <a href={`https://huggingface.co/mzakersh/${family.variants[0].repo}#evaluation`}>original evaluation and methodology</a> on Hugging Face.</p>
+                    </div>
+                  </details>
                 </div>
               </article>
             ))}

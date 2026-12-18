@@ -34,14 +34,16 @@ test("server-renders the research and maker portfolio", async () => {
   assert.match(html, /We’re building AI models that learn from experience and improve their own reasoning\./);
   assert.doesNotMatch(html, /Independent AI research/i);
   assert.match(html, /<span>Proper Persian typography<\/span>/);
-  assert.match(html, /Persian reasoning models are coming soon\./);
+  assert.match(html, /published Persian models/);
   assert.match(html, /Maker(?:&apos;|&#x27;|')s portfolio/i);
   assert.match(html, /San Francisco \+ Chicago/);
   assert.match(html, /aria-label="Dark mode"/);
   assert.match(html, /aria-pressed="true"/);
   assert.match(html, /\/mehrdad-zaker-portrait-840\.webp/);
   assert.match(html, /Personal site &amp; writing/);
-  assert.equal((html.match(/<article class="program">/g) ?? []).length, 3, "Research shows three program cards");
+  const research = html.match(/<section\b[^>]*id="programs"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(research, "Research section is rendered");
+  assert.equal((research.match(/<article class="program">/g) ?? []).length, 3, "Research shows three program cards");
   assert.doesNotMatch(html, /First report in development/);
   assert.match(html, /id="focus"/, "Existing focus links remain valid");
 
@@ -53,6 +55,18 @@ test("server-renders the research and maker portfolio", async () => {
   }
   assert.doesNotMatch(html, /(?:>Selva<|>RepoFix<|href="\/?#index-case")/);
   assert.ok(html.indexOf('id="portfolio"') < html.indexOf('id="programs"'), "Current projects appear before research");
+});
+
+test("homepage lists all published Hugging Face model releases", async () => {
+  const html = await (await render()).text();
+  const catalog = html.match(/<section\b[^>]*id="models"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(catalog, "Models section is rendered");
+  assert.match(html, /href="#models"/);
+  const modelLinks = [...catalog.matchAll(/href="https:\/\/huggingface\.co\/mzakersh\/([^"]+)"/g)]
+    .map((match) => match[1]).sort();
+  assert.deepEqual(modelLinks, [
+    "Darab-2B", "Darab-2B-MLX-8bit", "Genave-2B", "Genave-2B-MLX-8bit",
+  ]);
 });
 
 test("homepage projects use real app icons, local product links and the Open Radio mark", async () => {

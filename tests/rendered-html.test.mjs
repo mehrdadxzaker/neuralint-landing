@@ -61,6 +61,11 @@ test("homepage lists all published Hugging Face model releases", async () => {
   const html = await (await render()).text();
   const catalog = html.match(/<section\b[^>]*id="models"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(catalog, "Models section is rendered");
+  for (const model of ["darab", "genave"]) {
+    assert.ok(catalog.includes(`data-model="${model}"`), `Dedicated card for ${model}`);
+  }
+  assert.equal((catalog.match(/>Original checkpoint</g) ?? []).length, 2);
+  assert.equal((catalog.match(/>8-bit MLX</g) ?? []).length, 2);
   assert.match(html, /href="#models"/);
   const modelLinks = [...catalog.matchAll(/href="https:\/\/huggingface\.co\/mzakersh\/([^"]+)"/g)]
     .map((match) => match[1]).sort();

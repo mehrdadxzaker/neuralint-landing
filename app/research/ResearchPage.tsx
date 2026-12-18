@@ -10,18 +10,24 @@ import DestinationIcon from "../components/DestinationIcon";
 const modelFamilies = [
   {
     name: "Darab-2B",
+    key: "darab",
+    task: "Financial question answering",
+    persianName: "داراب",
     description: "Answers Persian questions about financial tables and report excerpts supplied in the prompt.",
     variants: [
-      { label: "Darab-2B", repo: "Darab-2B" },
-      { label: "Darab-2B · MLX 8-bit", repo: "Darab-2B-MLX-8bit" },
+      { repo: "Darab-2B" },
+      { repo: "Darab-2B-MLX-8bit" },
     ],
   },
   {
     name: "Genave-2B",
-    description: "A Persian text-editing model fine-tuned on Farsi-Sare.",
+    key: "genave",
+    task: "Persian copyediting",
+    persianName: "گناوه",
+    description: "Rewrites formal Persian into clearer, contemporary Farsi Sare while aiming to preserve meaning and tone.",
     variants: [
-      { label: "Genave-2B", repo: "Genave-2B" },
-      { label: "Genave-2B · MLX 8-bit", repo: "Genave-2B-MLX-8bit" },
+      { repo: "Genave-2B" },
+      { repo: "Genave-2B-MLX-8bit" },
     ],
   },
 ];
@@ -127,23 +133,48 @@ export default function ResearchPage() {
             <div>
               <h2 className="section-title" id="models-title">Published models</h2>
               <p className="lead">
-                Persian-language models built by Mehrdad Zaker, with links to the
-                original releases and their 8-bit MLX variants for Apple silicon.
+                Persian-language models from Neural Intelligence Labs. Each card links to
+                the original checkpoint and a quantized 8-bit MLX release for Apple silicon.
               </p>
             </div>
           </div>
-          <div className="program-grid">
+          <div className="model-grid">
             {modelFamilies.map((family) => (
-              <article className="program" key={family.name}>
-                <span className="program-num">Gemma 2</span>
-                <h3>{family.name}</h3>
-                <p>{family.description}</p>
-                <div className="profile-links">
-                  {family.variants.map(({ label, repo }) => (
-                    <a key={repo} href={`https://huggingface.co/mzakersh/${repo}`}>
-                      {label}
-                    </a>
-                  ))}
+              <article className="model-card" data-model={family.key} key={family.key} aria-labelledby={`model-${family.key}`}>
+                <div className="model-cover" aria-hidden="true">
+                  <span className="model-cover-word" dir="rtl" lang="fa">{family.persianName}</span>
+                  {family.key === "darab" ? (
+                    <svg className="model-cover-art" width="260" height="140" viewBox="0 0 260 140" fill="none">
+                      <path d="M76 16H248V124H76zM76 43h172M76 70h172M76 97h172M119 16v108M162 16v108M205 16v108" opacity=".24" />
+                      <path d="M86 109l40-26 28 12 34-39 26 8 32-32" strokeWidth="2" />
+                      <circle cx="246" cy="32" r="4" fill="currentColor" />
+                      <path d="M236 32h10v10" opacity=".6" />
+                    </svg>
+                  ) : (
+                    <svg className="model-cover-art" width="260" height="140" viewBox="0 0 260 140" fill="none">
+                      <path d="M82 31h160M106 54h136M76 77h166M128 100h114M96 123h146" strokeWidth="2" strokeLinecap="round" opacity=".22" />
+                      <path d="M125 77h74m-60 15h49m9-55 8 8 17-17" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M197 64v27m-5-27h10m-10 27h10" />
+                    </svg>
+                  )}
+                </div>
+                <div className="model-card-body">
+                  <p className="model-task">{family.task}</p>
+                  <h3 id={`model-${family.key}`}>{family.name}</h3>
+                  <p className="model-description">{family.description}</p>
+                  <ul className="model-specs" aria-label="Model details">
+                    <li>Persian</li><li>Gemma 2</li><li>MLX</li>
+                  </ul>
+                  <ul className="model-downloads" aria-label={`${family.name} on Hugging Face`}>
+                    {family.variants.map(({ repo }, index) => (
+                      <li key={repo}>
+                        <a href={`https://huggingface.co/mzakersh/${repo}`}>
+                          <span>{index === 0 ? "Original checkpoint" : "8-bit MLX"}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}

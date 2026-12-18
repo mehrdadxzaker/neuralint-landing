@@ -7,6 +7,25 @@ import PersianAppsBanner from "../components/PersianAppsBanner";
 import PersianText from "../components/PersianText";
 import DestinationIcon from "../components/DestinationIcon";
 
+const modelFamilies = [
+  {
+    name: "Darab-2B",
+    description: "Answers Persian questions about financial tables and report excerpts supplied in the prompt.",
+    variants: [
+      { label: "Darab-2B", repo: "Darab-2B" },
+      { label: "Darab-2B · MLX 8-bit", repo: "Darab-2B-MLX-8bit" },
+    ],
+  },
+  {
+    name: "Genave-2B",
+    description: "A Persian text-editing model fine-tuned on Farsi-Sare.",
+    variants: [
+      { label: "Genave-2B", repo: "Genave-2B" },
+      { label: "Genave-2B · MLX 8-bit", repo: "Genave-2B-MLX-8bit" },
+    ],
+  },
+];
+
 const programs = [
   {
     number: "01",
@@ -62,6 +81,7 @@ function Header() {
       <nav className="nav" aria-label="Primary navigation">
         <a href="#programs">Research</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="#models">Models</a>
         <a href="/apps/">Apps</a>
         <a href="/persian-keyboards/">Persian keyboards</a>
         <a href="/people/mehrdad/">People</a>
@@ -93,12 +113,41 @@ export default function ResearchPage() {
               <a className="button primary" href="#programs">
                 Current focus
               </a>
-              <a className="button secondary" href="#portfolio">
-                View portfolio
+              <a className="button secondary" href="#models">
+                View published models
               </a>
             </div>
           </div>
           <div className="hero-orbit" aria-hidden="true" />
+        </section>
+
+        <section className="section" id="models" aria-labelledby="models-title">
+          <div className="section-head">
+            <span className="section-index">Hugging Face</span>
+            <div>
+              <h2 className="section-title" id="models-title">Published models</h2>
+              <p className="lead">
+                Persian-language models built by Mehrdad Zaker, with links to the
+                original releases and their 8-bit MLX variants for Apple silicon.
+              </p>
+            </div>
+          </div>
+          <div className="program-grid">
+            {modelFamilies.map((family) => (
+              <article className="program" key={family.name}>
+                <span className="program-num">Gemma 2</span>
+                <h3>{family.name}</h3>
+                <p>{family.description}</p>
+                <div className="profile-links">
+                  {family.variants.map(({ label, repo }) => (
+                    <a key={repo} href={`https://huggingface.co/mzakersh/${repo}`}>
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="section portfolio-section" id="portfolio">

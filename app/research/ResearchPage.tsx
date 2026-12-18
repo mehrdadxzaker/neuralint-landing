@@ -22,6 +22,8 @@ const modelFamilies = [
       metric: "Strict answers with required units and scale",
       context: "Original Darab checkpoint versus its immediate FinQA parent on 40 Persian development prompts used for validation. With context-supported units and acceptable paraphrases, the scores were 23/40 versus 15/40; arithmetic alone was 7/20 versus 6/20.",
     },
+    quantizedEvaluation: "On a separate 96-question slice of the official TAT-QA test split, both versions scored 25/96 under strict scoring. On the reported Mac run, peak MLX allocation was 3.70 GB for 8-bit versus 5.97 GB for the full checkpoint.",
+    quantizedAnchor: "held-out-evaluation",
     limitations: "The model can select the right numbers and still miscalculate. The evaluation was small and does not establish performance on independent financial documents. Verify calculations and units before relying on an answer.",
     variants: [
       { repo: "Darab-2B" },
@@ -42,6 +44,8 @@ const modelFamilies = [
       metric: "Meaning preserved",
       context: "Original Genave checkpoint versus unmodified Gemma 2 2B IT on 40 synthetic test passages, scored by model reviewers. Outputs met both the meaning and style criteria on 17/40 versus 4/40 passages.",
     },
+    quantizedEvaluation: "On a separate panel of 80 synthetic Persian passages, model reviewers scored meaning preservation at 72/80 for 8-bit versus 73/80 for the full checkpoint. Outputs matched on 74/80 passages after trimming whitespace.",
+    quantizedAnchor: "evaluation",
     limitations: "The model may miss needed edits or change the meaning, including conditions in procedural text. Performance on naturally occurring Persian writing is unmeasured. Review important edits against the original.",
     variants: [
       { repo: "Genave-2B" },
@@ -202,13 +206,15 @@ export default function ResearchPage() {
                       <p>{family.training} <a href={family.dataset.url}>{family.dataset.name} dataset</a>.</p>
                       <h4>Evaluation</h4>
                       <p><strong>{family.evaluation.score}</strong> · {family.evaluation.metric}</p>
-                      <p>{family.evaluation.context} These comparisons are for the original checkpoints, not the 8-bit builds.</p>
+                      <p>{family.evaluation.context} <a href={`https://huggingface.co/mzakersh/${family.variants[0].repo}#evaluation`}>Original-checkpoint methodology</a>.</p>
+                      <h4>8-bit MLX release</h4>
+                      <p>Affine 8-bit quantization (group size 64) reduces the weight file from 5.23 GB to 2.78 GB. {family.quantizedEvaluation} <a href={`https://huggingface.co/mzakersh/${family.variants[1].repo}#${family.quantizedAnchor}`}>8-bit evaluation methodology</a>.</p>
                       <h4>Limitations</h4>
                       <p>{family.limitations}</p>
                       <h4>Run locally &amp; license</h4>
                       <p>With MLX-LM installed on Apple silicon, try the 8-bit release:</p>
                       <pre><code>{`mlx_lm.chat --model mzakersh/${family.variants[1].repo}`}</code></pre>
-                      <p>The weights are distributed under the <a href="https://gemma.ai/resources/terms/">Gemma Terms of Use</a>. See the <a href={`https://huggingface.co/mzakersh/${family.variants[0].repo}#evaluation`}>original evaluation and methodology</a> on Hugging Face.</p>
+                      <p>The weights are distributed under the <a href="https://gemma.ai/resources/terms/">Gemma Terms of Use</a>.</p>
                     </div>
                   </details>
                 </div>

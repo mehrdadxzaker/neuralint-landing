@@ -4,7 +4,7 @@ export default function PersianAppsBanner() {
       <div className="persian-banner-intro">
         <span>Proper Persian typography</span>
         <a href="/persian-keyboards/">Persian keyboards for iPhone &amp; iPad <span aria-hidden="true">↗</span></a>
-        <p>Persian reasoning models are coming soon.</p>
+        <p>Browse our <a href="/#models">published Persian models</a>.</p>
       </div>
       <nav className="persian-banner-links" aria-label="Persian apps">
         <a href="/apps/persian-swipe/">Persian Swipe <span>Swipe &amp; tap</span></a>

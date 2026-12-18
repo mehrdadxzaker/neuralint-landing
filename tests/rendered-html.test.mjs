@@ -66,8 +66,12 @@ test("homepage lists all published Hugging Face model releases", async () => {
   }
   assert.equal((catalog.match(/>Original checkpoint</g) ?? []).length, 2);
   assert.equal((catalog.match(/>8-bit MLX</g) ?? []).length, 2);
+  assert.equal((catalog.match(/<details class="model-details">/g) ?? []).length, 2);
+  assert.match(catalog, /18\/40 vs\. 5\/40/);
+  assert.match(catalog, /35\/40 vs\. 20\/40/);
+  assert.equal((catalog.match(/<h4>Limitations<\/h4>/g) ?? []).length, 2);
   assert.match(html, /href="#models"/);
-  const modelLinks = [...catalog.matchAll(/href="https:\/\/huggingface\.co\/mzakersh\/([^"]+)"/g)]
+  const modelLinks = [...catalog.matchAll(/href="https:\/\/huggingface\.co\/mzakersh\/([^"#]+)"/g)]
     .map((match) => match[1]).sort();
   assert.deepEqual(modelLinks, [
     "Darab-2B", "Darab-2B-MLX-8bit", "Genave-2B", "Genave-2B-MLX-8bit",

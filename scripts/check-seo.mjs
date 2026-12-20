@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { assertIndexableMeta, canonicalUrl, excludedFromIndex, exportRoutes, metaTags } from "./site-routes.mjs";
+import { rulemarkRoutes } from "./rulemark.mjs";
 import { stylesheetHref } from "./site-assets.mjs";
 
 const root = path.resolve(process.argv[2] ?? "static-site");
@@ -13,7 +14,7 @@ assert.ok(urls.length > 0, "Sitemap must list canonical pages");
 assert.equal(new Set(urls).size, urls.length, "Sitemap URLs must be unique");
 const routes = await exportRoutes();
 const stylesheet = stylesheetHref(await readFile(path.join(root, "assets/site.css")));
-const expectedUrls = [];
+const expectedUrls = rulemarkRoutes.map(route => canonicalUrl(route.source));
 for (const route of routes) {
   const html = await readFile(path.join(root, route.output), "utf8");
   assert.ok(html.includes(`href="${stylesheet}"`), "Versioned stylesheet: " + route.source);
@@ -99,6 +100,12 @@ while (pending.length) {
 for (const url of urls) assert.ok(reached.has(url), "Indexable page must be reachable from homepage: " + url);
 
 const directoryHtml = htmlByUrl.get(origin + "/apps/");
+assert.ok(directoryHtml.includes('href="/rulemark/"'), "Rulemark reachable from the product directory");
+for (const route of rulemarkRoutes) {
+  const html = htmlByUrl.get(canonicalUrl(route.source));
+  assert.ok(html.includes("Request desktop access"), "Desktop requests available from all free checks");
+  assert.ok(html.includes('href="/rulemark/assets/public.css"'), "Business tools have their isolated stylesheet");
+}
 const homepage = htmlByUrl.get(origin + "/");
 // Portraits must render as descriptive static images, available without an image server.
 for (const url of [origin + "/", origin + "/people/mehrdad/"]) {

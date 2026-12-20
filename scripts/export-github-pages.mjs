@@ -2,6 +2,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { addMissingCanonical, canonicalUrl, excludedFromIndex, exportRoutes, metaTags } from "./site-routes.mjs";
 import { stylesheetHref } from "./site-assets.mjs";
+import { exportRulemark, rulemarkRoutes } from "./rulemark.mjs";
 import { staticGuideRuntime } from "./guide-runtime.mjs";
 
 const baseUrl = process.env.SITE_EXPORT_URL ?? "http://localhost:3001";
@@ -188,7 +189,8 @@ await writeFile(path.join(outputDir, "research/index.html"), `<!doctype html>
 <meta http-equiv="refresh" content="0;url=/"></head>
 <body><p>Research is now on the <a href="/">Neural Intelligence Labs homepage</a>.</p></body></html>`);
 
-const canonicalUrls = indexableRoutes.map(route => canonicalUrl(route.source));
+await exportRulemark(outputDir);
+const canonicalUrls = [...indexableRoutes, ...rulemarkRoutes].map(route => canonicalUrl(route.source));
 await writeFile(path.join(outputDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${canonicalUrls.map(url => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`,
 );
@@ -206,6 +208,7 @@ await writeFile(path.join(outputDir, "llms.txt"),
   "# NeuralInt\n\n> Neural Intelligence Labs builds focused apps and researches AI agent environments.\n\n" +
   "Compare Persian handwriting with swipe typing, build focused work sessions, set up parent-initiated family announcements, or explore fashion search. Read requirements, paid-feature limits and release status before choosing an installation link. App Store prices vary by country; a free download does not imply that every feature is free.\n\n" +
   "## Apps\n\n" + appLines + "\n\n" +
+  "- [Rulemark](https://neuralint.io/rulemark/) offers eleven free business checks and sample plans for ten industries. Desktop access is by request.\n\n" +
   "## Product information\n\n" +
   "- [Persian keyboards for iPhone and iPad](https://neuralint.io/persian-keyboards/): Compare offline swipe typing with Apple Pencil handwriting, compatibility and setup.\n" +
   "- [راهنمای صفحه‌کلید فارسی](https://neuralint.io/fa/): Persian-language comparison, App Store links and keyboard setup for Persian Swipe and Persian Ink.\n" +

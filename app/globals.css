@@ -2302,6 +2302,9 @@ a {
 .wordmark { font-size: 16px; font-weight: 400; letter-spacing: -0.02em; }
 .brand-mark { display: block; width: 54px; height: 40px; object-fit: contain; flex: 0 0 auto; }
 .nav { gap: 22px; font-size: 13px; }
+@media (min-width: 1051px) and (max-width: 1170px) {
+  .site > .shell .topbar .nav { gap: 14px; }
+}
 .nav .nav-cta { background: var(--ink); color: var(--paper); border-color: var(--ink); padding: 12px 20px; }
 @media (hover: hover) { .nav .nav-cta:hover { text-decoration: underline; } }
 .theme-toggle { font-weight: 400; }
@@ -2397,6 +2400,16 @@ a {
   height: 72px;
   object-fit: contain;
   border-radius: 17px;
+}
+.current-project-mark img[src="/compliance/assets/mark.svg"] {
+  padding: 13px;
+  background: #fff;
+}
+@media (min-width: 1101px) {
+  .current-project-grid > .current-project-card:nth-child(4n+1):nth-last-child(2),
+  .current-project-grid > .current-project-card:nth-child(4n+1):nth-last-child(2) + .current-project-card {
+    grid-column: span 2;
+  }
 }
 .current-project-action {
   display: inline-flex;

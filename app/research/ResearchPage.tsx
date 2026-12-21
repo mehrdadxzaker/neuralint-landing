@@ -74,6 +74,12 @@ const programs = [
 
 // The public app catalog is the source of truth for descriptions and availability.
 const currentProjects = [
+  {
+    title: "NeuralInt Compliance", status: null,
+    description: "Try 11 free U.S. business compliance checks. Estimate overtime pay, check a filing deadline, or turn a policy review into an action plan.",
+    image: "/compliance/assets/mark.svg", alt: "NeuralInt Compliance",
+    productUrl: "/compliance/", actionUrl: null, actionLabel: null, actionKind: null,
+  },
   ...apps.map((app) => ({
     title: app.listingName,
     status: app.available ? null : "In development",
@@ -111,6 +117,7 @@ function Header() {
         <a href="#portfolio">Portfolio</a>
         <a href="#models">Models</a>
         <a href="/apps/">Apps</a>
+        <a href="/compliance/">Compliance</a>
         <a href="/persian-keyboards/">Persian keyboards</a>
         <a href="/people/mehrdad/">People</a>
         <ThemeToggle />
@@ -118,7 +125,7 @@ function Header() {
           Collaborate
         </a>
       </nav>
-      <SiteMobileMenu />
+      <SiteMobileMenu extraLinks={[["Compliance", "/compliance/"]]} />
     </header>
   );
 }
@@ -229,8 +236,8 @@ export default function ResearchPage() {
             <div>
               <h2 className="section-title">Apps, tools, and books.</h2>
               <p className="lead">
-                Explore our apps for Persian writing, focused work, family routines,
-                and fashion discovery, alongside our open-source tools and upcoming book.
+                Explore business compliance tools, apps for Persian writing, focus and family routines,
+                fashion search, open source projects and our upcoming book.
               </p>
             </div>
           </div>

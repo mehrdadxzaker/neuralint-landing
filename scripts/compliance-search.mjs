@@ -45,6 +45,11 @@ function graph(tool, source, title, description) {
     };
     page.breadcrumb = { "@id": crumbs["@id"] };
     page.citation = { "@type": "WebPage", url: source.url, name: source.name };
+    if (tool.extra) {
+      const reference = new URL(tool.extra.url);
+      assert.ok(reference.protocol === "https:" && reference.hostname.endsWith(".gov"));
+      page.relatedLink = reference.href;
+    }
     Object.assign(software, {
       isAccessibleForFree: true, isPartOf: app, browserRequirements: "JavaScript",
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url },

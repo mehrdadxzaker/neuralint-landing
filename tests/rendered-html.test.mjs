@@ -36,6 +36,7 @@ test("server-renders the research and maker portfolio", async () => {
   assert.match(html, /<span>Proper Persian typography<\/span>/);
   assert.match(html, /published Persian models/);
   assert.match(html, /Maker(?:&apos;|&#x27;|')s portfolio/i);
+  assert.match(html, /<a class="business-link" href="\/compliance\/">Compliance<\/a>/);
   for (const label of ["Primary navigation", "Mobile navigation"]) {
     const nav = html.match(new RegExp('<nav[^>]*aria-label="' + label + '"[^>]*>([\\s\\S]*?)</nav>'))?.[1];
     assert.match(nav, /href="\/compliance\/">Compliance<\/a>/, label);

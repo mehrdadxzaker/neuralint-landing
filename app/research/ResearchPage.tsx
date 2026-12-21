@@ -112,12 +112,12 @@ function Header() {
         <BrandMark />
         <span>Neural Intelligence Labs</span>
       </Link>
-      <nav className="nav" aria-label="Primary navigation">
+      <nav className="nav home-nav" aria-label="Primary navigation">
         <a href="#programs">Research</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#models">Models</a>
         <a href="/apps/">Apps</a>
-        <a href="/compliance/">Compliance</a>
+        <a className="business-link" href="/compliance/">Compliance</a>
         <a href="/persian-keyboards/">Persian keyboards</a>
         <a href="/people/mehrdad/">People</a>
         <ThemeToggle />

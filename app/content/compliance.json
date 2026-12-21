@@ -38,6 +38,7 @@
       "answer": "For a weekly payroll covered by 29 CFR § 3.4(a), start with the regular payday for that pay period. The calculator adds seven calendar days and compares the result with your actual or planned delivery date.",
       "example": "With a regular payday of December 4, the seven-day mark is December 11. A December 12 delivery falls one day after that mark.",
       "limit": "Confirm that federal certified payroll applies to the project, who should receive it and how to submit it. Keep the signed certification and proof of delivery together.",
+      "extra": {"label":"Department of Labor guidance on certified payroll", "url":"https://www.dol.gov/agencies/whd/government-contracts/prevailing-wage-resource-book/db-compliance-principles"},
       "related": ["professional", "electrical"]
     },
     {
@@ -49,6 +50,7 @@
       "answer": "For a covered rescission, the tool compares the date written notice reached the affected person with the proposed action date. Use the date of the action even if the coverage change would apply retroactively.",
       "example": "Written notice on December 1 and a proposed action on December 28 are 27 days apart. That leaves a three-day gap against the 30-day benchmark.",
       "limit": "The calculation covers timing only. Review the grounds for rescission, plan terms, exceptions and delivery records for each affected person separately.",
+      "extra": {"label":"HealthCare.gov guide to coverage cancellations", "url":"https://www.healthcare.gov/health-care-law-protections/cancellations/"},
       "related": ["benefits", "health"]
     },
     {
@@ -116,6 +118,7 @@
       "answer": "A motor carrier can request a motor vehicle record on one date and review it on another. Enter the last completed date for each step. The calculator adds 12 months to each date and shows the earlier checkpoint.",
       "example": "If an inquiry happened on June 4 and the review on June 6, the planner shows June 4 of the following year as the first checkpoint.",
       "limit": "Confirm which licensing authorities apply, document who reviewed the record and check driver qualification separately. Leave names and license numbers out of the calculator.",
+      "extra": {"label":"FMCSA guidance on driver qualification files", "url":"https://csa.fmcsa.dot.gov/SafetyPlanner/MyFiles/SubSections.aspx?ch=23&sec=66&sub=152"},
       "related": ["professional", "manufacturing"]
     },
     {
@@ -138,6 +141,7 @@
       "answer": "For a standard annual filing, count seven months after the end of the plan year and use the last day of that month. Compare the recorded receipt for the same filing with this unadjusted date.",
       "example": "A plan year ending December 31, 2025 has an unadjusted date of July 31, 2026. A July 29 receipt is two days before that date.",
       "limit": "A receipt alone cannot prove timely filing or acceptance. Check submission records, extensions, holidays and special relief. Direct filing entities and amended returns are outside this check.",
+      "extra": {"label":"IRS Form 5500 filing dates and extensions", "url":"https://www.irs.gov/retirement-plans/form-5500-corner"},
       "related": ["insurance", "professional"]
     }
   ]

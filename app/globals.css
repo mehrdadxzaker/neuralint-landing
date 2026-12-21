@@ -2352,6 +2352,25 @@ a {
 @media (max-width: 1050px) {
   .topbar > .nav { display: none; }
   .site-mobile-menu { display: block; }
+  .topbar > .home-nav {
+    display: flex;
+    margin-inline: auto clamp(12px, 4vw, 24px);
+    padding-inline-start: 10px;
+  }
+  .topbar > .home-nav > :not(.business-link) { display: none; }
+  .topbar > .home-nav > .business-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+}
+@media (max-width: 375px) {
+  .topbar:has(.home-nav) .brand-mark { width: 35px; }
+  .topbar:has(.home-nav) .wordmark { gap: 6px; font-size: 13px; }
+  .home-nav + .site-mobile-menu summary { padding-inline: 12px; }
 }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 40px); }

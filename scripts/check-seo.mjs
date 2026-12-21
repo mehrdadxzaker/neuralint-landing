@@ -147,6 +147,10 @@ for (const item of [product, ...product.freeChecks]) {
   assert.equal(app.offers.price, 0);
   assert.equal(app.isPartOf["@id"], product.url + "#software");
   assert.ok(new URL(doc.citation.url).hostname.endsWith(".gov") && page.includes('href="' + doc.citation.url + '"'));
+  if (new URL(doc.citation.url).hostname === "www.ecfr.gov") {
+    assert.ok(doc.relatedLink && new URL(doc.relatedLink).hostname !== "www.ecfr.gov", "Offer a second agency source for eCFR checks");
+  }
+  if (doc.relatedLink) assert.ok(page.includes('href="' + doc.relatedLink.replaceAll("&", "&amp;") + '"'));
   const trail = graph.find(node => node["@type"] === "BreadcrumbList");
   assert.equal(trail.itemListElement.at(-1).item, item.url);
   const guide = page.split('class="check-guide"')[1]?.split('</section>')[0];

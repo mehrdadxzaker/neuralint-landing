@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from "node:fs/promises";
 import path from "node:path";
 
-const accounts = "https://neuralint-compliance.mehrdad-27d.workers.dev";
+const accounts = "https://compliance.neuralint.io";
 const topics = ["electrical", "construction", "insurance", "retail", "health", "restaurants",
   "manufacturing", "real-estate", "transport", "professional", "benefits"];
 export const rulemarkRoutes = ["", ...topics.map(topic => "/" + topic)].map(suffix => ({

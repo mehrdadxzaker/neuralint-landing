@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from "node:fs/promises";
 import path from "node:path";
+import { optimizeCompliance } from "./compliance-search.mjs";
 
 const accounts = "https://compliance.neuralint.io";
 const topics = ["electrical", "construction", "insurance", "retail", "health", "restaurants",
@@ -55,7 +56,11 @@ export async function exportRulemark(out) {
       assert.ok(js.includes(accounts));
       assert.doesNotMatch(js.replaceAll(accounts, ""), /\/api\/(?:interest|withdraw)|\.rulemarklink|GITHUB_TOKEN|app\.asar|workers\.dev|METADATA_SIGN|sk_(?:live|test)_/);
     }
-    await copyFile(source, path.join(out, "compliance/assets", asset));
+    const destination = path.join(out, "compliance/assets", asset);
+    if (asset === "public.css") {
+      const supplement = await readFile(new URL("./compliance-search.css", import.meta.url), "utf8");
+      await writeFile(destination, await readFile(source, "utf8") + supplement);
+    } else await copyFile(source, destination);
   }
   for (const route of rulemarkRoutes) {
     const source = path.join("public", route.output);
@@ -68,7 +73,7 @@ export async function exportRulemark(out) {
     assert.doesNotMatch(page.replaceAll(accounts, ""), /Request desktop access|private testing|pilot|beta|<iframe|<form\b|(?:href|src)="\/assets\/|stripe\.com|workers\.dev|noindex/);
     const to = path.join(out, route.output);
     await mkdir(path.dirname(to), { recursive: true });
-    const published = billingTerms(page, route.source !== "/compliance");
+    const published = optimizeCompliance(billingTerms(page, route.source !== "/compliance"), route);
     await writeFile(to, published.replace("</head>", publisherTag + "</head>"));
     // Keep old tool URLs and example links working. Never accept a destination
     // or arbitrary query data from a visitor.

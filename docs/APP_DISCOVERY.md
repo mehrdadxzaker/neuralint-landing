@@ -1,6 +1,14 @@
 # App search and agent discovery
 
-Updated November 10, 2026. The public site is a static GitHub Pages export at https://neuralint.io/. These changes preserve its research identity and existing app designs.
+Updated December 21, 2026. The public site is a static GitHub Pages export at https://neuralint.io/.
+
+## NeuralInt Compliance
+
+The main navigation, portfolio and app directory link to https://neuralint.io/compliance/. This public page and the 11 free browser tools are the search destinations. The account, signed updates, downloads and payment flows on the subdomain stay out of the public catalog and sitemap.
+
+Edit `app/content/compliance.json` for descriptions, worked examples, limits and related checks. The directory, JSON catalog and `llms.txt` use the same facts. The Pages export applies `scripts/compliance-search.mjs` and its stylesheet to the public build so the guides remain readable without JavaScript. Keep the tool names, examples and government sources in sync when updating that build. Only the free tools have zero-price offers.
+
+Run `npm run seo:check` on the finished export. It checks the homepage links, publisher, product and tool entities, citations, breadcrumbs, guide sections and catalog against the public URLs.
 
 ## Product destinations
 
@@ -20,7 +28,7 @@ Apple's public US listings supplied the released app names, identities, OS requi
 
 ## Search controls
 
-- Twenty canonical pages are in the sitemap. Product pages, support, privacy, terms, About, Contact and the founder page are discoverable.
+- The sitemap includes canonical product pages, free business checks, support, privacy, terms, About, Contact and the founder page.
 - Every exported canonical page has unique title and description, one H1, one canonical URL, page-specific Open Graph/Twitter metadata, and static readable content.
 - App entities link to the common publisher. No review, rating, business address or product claim was invented.
 - Google software-app rich results have additional rating/review requirements. This implementation describes the apps honestly and does not claim eligibility for a rich result.
@@ -42,8 +50,8 @@ The helper verifies the live key file before sending. A 200 receipt acknowledges
 
 ## Validation
 
-- Build and ten rendered-page tests pass.
-- The static checker validates twenty canonical pages, all five app destinations, publisher/app/breadcrumb data, release offers, local assets and links, crawler files, reviewer exclusions, and redirects.
+- The build exercises rendered pages and the app catalog.
+- The static checker validates canonical pages, app destinations, structured data, release offers, local assets and links, crawler files, reviewer exclusions, and redirects.
 - Browser QA used the actual static export: 1440×1000 desktop and 390×844 mobile. All five app pages and the directory had one H1, no horizontal overflow, no overflowing download buttons, and no broken images. Light and dark themes were checked. The old Swipe URL reached its product page with the fragment preserved.
 - Repository-wide TypeScript checking still reports the pre-existing missing Cloudflare Fetcher and D1Database types in unchanged worker/index.ts. It reports no new app errors.
 - The Is Agentic baseline was 74/100. Its Markdown content-negotiation and Markdown-404 checks require request-header handling not provided by GitHub Pages. We did not migrate hosting or invent a postal address to change that score. Readable HTML and the public catalog are available independently.

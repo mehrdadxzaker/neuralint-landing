@@ -1,0 +1,36 @@
+
+/* Supplemental reading stays in the exported page outside the interactive roots. */
+.public.landing .hero p { max-width: 64ch; text-wrap: balance; }
+.public.landing .workflow-example { max-width: 75ch; margin: .5em 0 1.35em; line-height: 1.55; }
+.public.landing #limitations > h2 { grid-row: span 4; }
+.public :is(.workflow-example, .check-guide, .check-trail) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .19em; }
+.public .check-trail, .public .check-guide nav {
+  display: flex; gap: .5em .9em; flex-wrap: wrap; align-items: baseline;
+  font-size: .92em; color: var(--muted); line-height: 1.48;
+}
+.public .check-trail { margin: 0 0 2em; }
+.public .check-trail > [aria-current] { min-width: 0; }
+.public .check-trail > [aria-current]::after { content: none; }
+.public.calculator main > section.check-guide {
+  width: 100%; margin: 2.6em 0 0; padding: 2.2em 0;
+  display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 2em 6%;
+  line-height: 1.56; overflow-wrap: anywhere;
+}
+.public .check-guide h2, .public #check > h1 { font-size: clamp(29px, 2.65vw, 42px); line-height: 1.13; }
+.public .check-guide h3 { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.2; }
+.public .check-guide p, .public #check > p { margin: .85em 0; max-width: 67ch; color: #222943; }
+.public .check-guide .worked-example { border-inline-start: 3px solid var(--blue); padding-inline-start: 1em; margin: 1.15em 0 0; }
+.public .worked-example strong { display: block; margin-bottom: .2em; color: var(--ink); }
+.public .guide-source { font-size: .94em; }
+.public .check-guide nav { grid-column: 1 / -1; gap: .7em 1.5em; border-top: 1px solid var(--rule); padding-top: 1.5em; }
+.public .check-guide nav strong { color: var(--ink); }
+.public #check > noscript { display: block; margin-top: .85em; }
+@media (max-width: 805px) {
+  .public.landing #limitations > h2 { grid-row: auto; }
+  .public.calculator main > section.check-guide { grid-template-columns: 1fr; gap: 1.4em; }
+  .public .check-guide nav { flex-direction: column; }
+  .public .check-trail { gap: .35em .55em; margin-bottom: 1.3em; }
+}
+@media print {
+  .public .check-guide, .public .check-trail { display: none !important; }
+}

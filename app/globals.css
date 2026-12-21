@@ -2405,6 +2405,13 @@ a {
   padding: 13px;
   background: #fff;
 }
+.apps-business p a, .apps-business h2 a {
+  color: inherit;
+  white-space: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
 @media (min-width: 1101px) {
   .current-project-grid > .current-project-card:nth-child(4n+1):nth-last-child(2),
   .current-project-grid > .current-project-card:nth-child(4n+1):nth-last-child(2) + .current-project-card {

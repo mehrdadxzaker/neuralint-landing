@@ -1,0 +1,144 @@
+{
+  "name": "NeuralInt Compliance",
+  "slug": "compliance",
+  "url": "https://neuralint.io/compliance/",
+  "title": "NeuralInt Compliance | U.S. business compliance software",
+  "description": "Run 11 free U.S. business compliance checks without signing up. Check payroll deadlines, shipping delays and policy wording, then explore a sample action plan.",
+  "operatingSystem": "Web browser, macOS, Windows, Linux",
+  "image": "https://neuralint.io/compliance/assets/share.png",
+  "applicationType": "SoftwareApplication",
+  "availability": "free-tools",
+  "downloadUrl": null,
+  "priceUSD": null,
+  "pricing": "The 11 browser checks and sample plan are free. See the business plan for subscription pricing and current availability.",
+  "requirements": "Use a browser with JavaScript to run the free checks. The business workspace requires an active subscription.",
+  "features": [
+    "Compare dates, estimate overtime premiums and review policy wording.",
+    "Follow selected federal and state publications for your industry.",
+    "Review sources, assign tasks and export an action plan."
+  ],
+  "topics": [
+    {
+      "slug": "electrical",
+      "name": "Electrical license renewal",
+      "title": "Electrician license renewal calculator",
+      "description": "Track your electrician license renewal deadline and remaining continuing education hours. Use the training target your licensing board confirmed.",
+      "question": "How many training hours do I still need?",
+      "answer": "Start with the hours your licensing board requires for this renewal term. Subtract only the hours credited to that term. The calculator also counts the days until the renewal date you enter.",
+      "example": "If your board requires four hours and has credited two for this renewal, you have two hours left.",
+      "limit": "Check the license class, approved provider and course topics with your board. Meeting an hours target alone cannot confirm that the license is active.",
+      "related": ["construction", "professional"]
+    },
+    {
+      "slug": "construction",
+      "name": "Certified payroll deadline",
+      "title": "Certified payroll deadline calculator",
+      "description": "Compare a certified payroll delivery date with the seven-day mark after regular payday for covered federal construction work under 29 CFR § 3.4.",
+      "question": "Which date starts the certified payroll calculation?",
+      "answer": "For a weekly payroll covered by 29 CFR § 3.4(a), start with the regular payday for that pay period. The calculator adds seven calendar days and compares the result with your actual or planned delivery date.",
+      "example": "With a regular payday of December 4, the seven-day mark is December 11. A December 12 delivery falls one day after that mark.",
+      "limit": "Confirm that federal certified payroll applies to the project, who should receive it and how to submit it. Keep the signed certification and proof of delivery together.",
+      "related": ["professional", "electrical"]
+    },
+    {
+      "slug": "insurance",
+      "name": "Health plan notice interval",
+      "title": "Health plan rescission notice calculator",
+      "description": "Compare written notice with a proposed health coverage rescission date. Check the 30-day interval in 45 CFR § 147.128 and see which facts need review.",
+      "question": "How much advance notice does the date range show?",
+      "answer": "For a covered rescission, the tool compares the date written notice reached the affected person with the proposed action date. Use the date of the action even if the coverage change would apply retroactively.",
+      "example": "Written notice on December 1 and a proposed action on December 28 are 27 days apart. That leaves a three-day gap against the 30-day benchmark.",
+      "limit": "The calculation covers timing only. Review the grounds for rescission, plan terms, exceptions and delivery records for each affected person separately.",
+      "related": ["benefits", "health"]
+    },
+    {
+      "slug": "retail",
+      "name": "Shipping delay check",
+      "title": "FTC shipping delay calculator",
+      "description": "Compare an online order’s promised ship date with a revised estimate. Measure the delay and review FTC guidance on customer consent, cancellation and refunds.",
+      "question": "How late is the new shipping estimate?",
+      "answer": "Find the first ship date promised at checkout and compare it with the latest expected ship date. Use the date the order leaves the seller. A carrier’s estimate of when it will arrive answers a different question.",
+      "example": "A store promises shipment by May 10 and now expects to ship May 13. The estimate has moved three days beyond the promise.",
+      "limit": "This check assumes a covered order with a stated ship date and no previous delay. Review the FTC guidance on delay notices, consent and refunds before contacting the customer.",
+      "related": ["manufacturing", "professional"]
+    },
+    {
+      "slug": "health",
+      "name": "Medicare revalidation",
+      "title": "Medicare revalidation date planner",
+      "description": "Plan a Medicare provider or supplier enrollment renewal using the CMS revalidation due date. Check the time left and what to do if your dates conflict.",
+      "question": "Where can I find my Medicare revalidation due date?",
+      "answer": "Check the CMS Medicare Revalidation List for the correct enrollment. Compare the posted date with any notice from your Medicare Administrative Contractor. The planner uses only the date and notice status.",
+      "example": "For a verified September 30 due date, the planner shows June 30 as a three-month reminder. The actual deadline remains September 30.",
+      "limit": "If the dates disagree, choose Conflicting dates and contact the contractor before relying on either date. Omit provider identifiers and patient information.",
+      "extra": {"label":"Look up a due date on the CMS Medicare Revalidation List", "url":"https://data.cms.gov/tools/medicare-revalidation-list"},
+      "related": ["insurance", "benefits"]
+    },
+    {
+      "slug": "restaurants",
+      "name": "Menu calorie checklist",
+      "title": "FDA menu calorie labeling checklist",
+      "description": "Screen a restaurant chain’s location count and find how many standard menu items lack calorie entries. Review FDA menu labeling guidance for the next step.",
+      "question": "How many menu items still need a calorie entry?",
+      "answer": "Start by counting locations operating under the same name and offering substantially the same menu items. The tool checks the 20-location threshold, then subtracts items with calorie entries from the standard items you counted.",
+      "example": "A chain with 23 locations lists 45 standard items on a menu. If 41 have calorie information, four entries need review.",
+      "limit": "Review which items count, where calorie information appears and whether the values are accurate. Voluntary enrollment and local requirements need a separate review.",
+      "related": ["professional", "retail"]
+    },
+    {
+      "slug": "manufacturing",
+      "name": "U.S. origin claim finder",
+      "title": "Made in USA claim checker",
+      "description": "Find common Made in USA phrases in product labels or advertising. Review the surrounding wording and identify supplier and production records to check.",
+      "question": "What can a text scan tell me about a U.S. origin claim?",
+      "answer": "The checker flags common English phrases about where a product was made or assembled. It counts the matches and points to the first one so you can review the surrounding language against your production records.",
+      "example": "In “Made in the USA with imported components,” the scan flags the opening phrase. The words about imported components matter when you assess the full claim.",
+      "limit": "A text match cannot establish where a product came from. Review qualifiers, images, symbols and implied claims alongside supplier records and FTC guidance.",
+      "related": ["retail", "transport"]
+    },
+    {
+      "slug": "real-estate",
+      "name": "Lead disclosure packet",
+      "title": "Lead paint disclosure checklist for leases",
+      "description": "Review a residential lease for a lead paint warning using the building year, exemption status and lease attachments. Compare the packet with EPA guidance.",
+      "question": "What should I look for in the lease packet?",
+      "answer": "Confirm the construction year, check whether an exemption applies and locate the lead warning in the lease or its attachments. The tool separates missing information from a reported missing warning.",
+      "example": "For a home built in 1968 with no applicable exemption, a missing warning prompts a review of the lease and attachments before signature.",
+      "limit": "A warning alone cannot establish that the packet is complete. Review known hazards, available reports, acknowledgments and the lead safety pamphlet against the EPA guidance.",
+      "related": ["construction", "electrical"]
+    },
+    {
+      "slug": "transport",
+      "name": "Driver record reviews",
+      "title": "Annual driver record review calculator",
+      "description": "Track annual motor vehicle record inquiries and driver reviews under 49 CFR § 391.25. Compare two planning dates without entering driver identifiers.",
+      "question": "Why track the driver inquiry and review separately?",
+      "answer": "A motor carrier can request a motor vehicle record on one date and review it on another. Enter the last completed date for each step. The calculator adds 12 months to each date and shows the earlier checkpoint.",
+      "example": "If an inquiry happened on June 4 and the review on June 6, the planner shows June 4 of the following year as the first checkpoint.",
+      "limit": "Confirm which licensing authorities apply, document who reviewed the record and check driver qualification separately. Leave names and license numbers out of the calculator.",
+      "related": ["professional", "manufacturing"]
+    },
+    {
+      "slug": "professional",
+      "name": "Overtime premium estimate",
+      "title": "FLSA overtime premium calculator",
+      "description": "Estimate the extra federal overtime premium for one workweek when straight time was already paid for every hour. See a worked example using 45 hours at $24.",
+      "question": "How do I calculate the extra overtime premium?",
+      "answer": "For the standard federal 40-hour calculation, start with a covered, nonexempt employee paid straight time for every hour at one regular rate. Multiply the hours above 40 by half the regular hourly rate.",
+      "example": "At 45 hours and $24 per hour, five hours are above 40. Half the regular rate is $12. The extra premium is 5 × $12 = $60, on top of the straight time already paid.",
+      "limit": "The estimate covers the additional premium only. Check any bonus or other pay that affects the regular rate, premiums already paid, and state or local rules separately.",
+      "related": ["construction", "benefits"]
+    },
+    {
+      "slug": "benefits",
+      "name": "Form 5500 filing review",
+      "title": "Form 5500 filing deadline calculator",
+      "description": "Compare a Form 5500 or 5500-SF receipt with the ordinary plan year filing date. See the calendar calculation and which extension records to check.",
+      "question": "How does the planner find the ordinary Form 5500 date?",
+      "answer": "For a standard annual filing, count seven months after the end of the plan year and use the last day of that month. Compare the recorded receipt for the same filing with this unadjusted date.",
+      "example": "A plan year ending December 31, 2025 has an unadjusted date of July 31, 2026. A July 29 receipt is two days before that date.",
+      "limit": "A receipt alone cannot prove timely filing or acceptance. Check submission records, extensions, holidays and special relief. Direct filing entities and amended returns are outside this check.",
+      "related": ["insurance", "professional"]
+    }
+  ]
+}

@@ -246,6 +246,18 @@ test("catalog apps have discoverable product destinations and truthful release d
   assert.match(home, /href="(?:https:\/\/neuralint\.io)?\/apps\/?"/, "The homepage links to the app directory");
   for (const app of catalog.apps) {
     assert.ok(directory.includes('href="' + app.url + '"'));
+    if (app.slug === "compliance") {
+      // These standalone HTML pages are exported separately from App Router.
+      const html = await readFile("public/compliance/index.html", "utf8");
+      assert.equal(app.availability, "free-tools");
+      assert.equal(app.downloadUrl, null);
+      assert.equal(app.priceUSD, null);
+      assert.equal(app.freeChecks.length, 11);
+      assert.ok(home.includes('href="/compliance/"'));
+      assert.ok(html.includes('rel="canonical" href="' + app.url + '"'));
+      for (const tool of app.freeChecks) assert.ok(html.includes('href="' + new URL(tool.url).pathname + '"'));
+      continue;
+    }
     const page = await render(new URL(app.url).pathname.replace(/\/$/, ""));
     assert.equal(page.status, 200);
     const html = await page.text();

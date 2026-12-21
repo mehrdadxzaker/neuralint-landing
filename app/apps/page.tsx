@@ -3,14 +3,15 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import ThemeToggle from "../components/ThemeToggle";
 import { apps, appUrl, siteOrigin } from "../content/apps";
+import { compliance } from "../content/compliance";
 import StructuredData from "../components/StructuredData";
 import PersianAppsBanner from "../components/PersianAppsBanner";
 import PersianText from "../components/PersianText";
 import { BrandMark, SiteMobileMenu } from "../components/SiteNavigation";
 import DestinationIcon from "../components/DestinationIcon";
 
-const title = "Persian Keyboards, Focus & Family Apps";
-const description = "Explore NeuralInt apps: Avā Persian dictation and captions for Mac, Persian Ink handwriting, Persian Swipe typing, Trailhead focus sessions, Lady family routines, and LinkedFull fashion search.";
+const title = "Persian keyboards, business compliance and everyday apps";
+const description = "Explore NeuralInt apps for Persian typing and dictation, focus and family routines. Try 11 free U.S. business compliance checks in your browser.";
 export const metadata: Metadata = {
   alternates: { canonical: "/apps/" }, title, description,
   openGraph: { title, description, url: "https://neuralint.io/apps/", type: "website" },
@@ -29,9 +30,9 @@ const directoryData = {
   "@context": "https://schema.org", "@type": "CollectionPage",
   "@id": siteOrigin + "/apps/#directory", name: title, description,
   url: siteOrigin + "/apps/", publisher: { "@id": siteOrigin + "/#organization" },
-  mainEntity: { "@type": "ItemList", itemListElement: apps.map((app, index) => ({
+  mainEntity: { "@type": "ItemList", itemListElement: [...apps.map((app, index) => ({
     "@type": "ListItem", position: index + 1, name: app.listingName, url: appUrl(app),
-  })) },
+  })), { "@type": "ListItem", position: apps.length + 1, name: compliance.name, url: compliance.url }] },
 };
 
 export default function AppsPage() {
@@ -96,10 +97,11 @@ export default function AppsPage() {
         <section className="apps-business" aria-labelledby="business-title">
           <div>
             <p className="eyebrow">For businesses</p>
-            <h2 id="business-title">NeuralInt Compliance</h2>
+            <h2 id="business-title"><a href={compliance.url}>{compliance.name}</a></h2>
           </div>
-          <p>Check a license renewal, review a policy or flag a shipping delay.
-            Try eleven free checks in your browser and export a sample action plan.</p>
+          <p>Try 11 free checks for U.S. businesses. Calculate an <a href="/compliance/professional/">overtime premium</a>,
+            check a <a href="/compliance/construction/">certified payroll deadline</a> or review a shipping delay.
+            Explore a sample action plan without signing up.</p>
           <a className="button secondary" href="/compliance/">Try a business check <span aria-hidden="true">↗</span></a>
         </section>
 

@@ -198,7 +198,8 @@ await writeFile(path.join(outputDir, "robots.txt"),
   "User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nSitemap: https://neuralint.io/sitemap.xml\n",
 );
 await writeFile(path.join(outputDir, "apps/catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
-const appLines = catalog.apps.map(app =>
+const compliance = catalog.apps.find(app => app.slug === "compliance");
+const appLines = catalog.apps.filter(app => app.slug !== compliance.slug).map(app =>
   "- [" + app.name + "](" + app.url + "): " + app.description +
   " " + app.pricing + " Status: " + app.availability + "." +
   (app.downloadUrl ? " [App Store](" + app.downloadUrl + ")." : " No public App Store download yet.") +
@@ -208,7 +209,11 @@ await writeFile(path.join(outputDir, "llms.txt"),
   "# NeuralInt\n\n> Neural Intelligence Labs builds focused apps and researches AI agent environments.\n\n" +
   "Compare Persian handwriting with swipe typing, build focused work sessions, set up parent-initiated family announcements, or explore fashion search. Read requirements, paid-feature limits and release status before choosing an installation link. App Store prices vary by country; a free download does not imply that every feature is free.\n\n" +
   "## Apps\n\n" + appLines + "\n\n" +
-  "- [NeuralInt Compliance](https://neuralint.io/compliance/) offers eleven free checks, ten industry examples and a business workspace for tracking selected requirements. Review [coverage](https://neuralint.io/compliance/#limitations) and [plan availability](https://neuralint.io/compliance/#plans).\n\n" +
+  "## U.S. business compliance\n\n" +
+  "- [" + compliance.name + "](" + compliance.url + ") helps businesses track selected federal and state regulatory changes and turn a review into an action plan. " +
+    "The 11 checks below run in the browser without signup. Each check covers a specific question. Confirm applicability with the linked official source. " +
+    "[Coverage and privacy](" + compliance.url + "#limitations) · [Business plan and availability](" + compliance.planUrl + ")\n" +
+  compliance.freeChecks.map(tool => "- [" + tool.name + "](" + tool.url + ") — " + tool.description).join("\n") + "\n\n" +
   "## Product information\n\n" +
   "- [Persian keyboards for iPhone and iPad](https://neuralint.io/persian-keyboards/): Compare offline swipe typing with Apple Pencil handwriting, compatibility and setup.\n" +
   "- [راهنمای صفحه‌کلید فارسی](https://neuralint.io/fa/): Persian-language comparison, App Store links and keyboard setup for Persian Swipe and Persian Ink.\n" +

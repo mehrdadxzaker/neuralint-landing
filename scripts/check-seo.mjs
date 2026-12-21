@@ -114,6 +114,46 @@ for (const route of rulemarkRoutes) {
   assert.ok(html.includes('href="/compliance/assets/public.css"'), "Business tools have their isolated stylesheet");
 }
 const homepage = htmlByUrl.get(origin + "/");
+const product = catalog.apps.find(app => app.slug === "compliance");
+assert.equal(product.url, origin + "/compliance/");
+assert.equal(product.availability, "free-tools");
+assert.equal(product.freeChecks.length, rulemarkRoutes.length - 1);
+assert.ok(homepage.includes('href="/compliance/">NeuralInt Compliance</a>'));
+for (const name of ["Primary navigation", "Mobile navigation"]) {
+  const group = homepage.match(new RegExp('<nav[^>]*aria-label="' + name + '"[^>]*>([\\s\\S]*?)</nav>'))?.[1];
+  assert.match(group, /href="\/compliance\/">Compliance<\/a>/);
+}
+const published = schemasByUrl.get(product.url);
+const freeChecks = published.find(item => item["@type"] === "ItemList");
+assert.deepEqual(freeChecks.itemListElement.map(item => item.url), product.freeChecks.map(item => item.url));
+assert.deepEqual(product.freeChecks.map(tool => tool.url), rulemarkRoutes.slice(1).map(route => canonicalUrl(route.source)));
+for (const item of [product, ...product.freeChecks]) {
+  const page = htmlByUrl.get(item.url);
+  const graph = schemasByUrl.get(item.url);
+  const app = graph.find(node => node["@type"] === (item === product ? "SoftwareApplication" : "WebApplication"));
+  const doc = graph.find(node => node["@type"] === "WebPage");
+  assert.equal(doc.mainEntity["@id"], app["@id"]);
+  assert.equal(doc.url, item.url);
+  assert.equal(app.name, item.name);
+  assert.equal(app.url, item.url);
+  assert.equal(app.description, item.description);
+  assert.equal(app.publisher["@id"], origin + "/#organization");
+  assert.equal(app.review, undefined);
+  assert.equal(app.aggregateRating, undefined);
+  assert.ok(!page.includes("workers.dev"));
+  assert.ok(page.includes('href="' + origin + '/apps/catalog.json"'));
+  if (item === product) continue;
+  assert.equal(app.isAccessibleForFree, true);
+  assert.equal(app.offers.price, 0);
+  assert.equal(app.isPartOf["@id"], product.url + "#software");
+  assert.ok(new URL(doc.citation.url).hostname.endsWith(".gov") && page.includes('href="' + doc.citation.url + '"'));
+  const trail = graph.find(node => node["@type"] === "BreadcrumbList");
+  assert.equal(trail.itemListElement.at(-1).item, item.url);
+  const guide = page.split('class="check-guide"')[1]?.split('</section>')[0];
+  assert.ok(guide?.includes('class="worked-example"') && guide.includes("What to verify"));
+  assert.equal((guide.match(/href="\/compliance\/[a-z-]+\/"/g) ?? []).length, 2);
+}
+assert.ok(urls.every(url => !url.includes("compliance.neuralint.io")));
 // Portraits must render as descriptive static images, available without an image server.
 for (const url of [origin + "/", origin + "/people/mehrdad/"]) {
   const images = [...htmlByUrl.get(url).matchAll(/<img\b[^>]*>/gi)].map(match => attrs(match[0]));
@@ -208,6 +248,8 @@ assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/m);
 for (const bot of ["OAI-SearchBot", "Claude-SearchBot"]) assert.ok(robots.includes("User-agent: " + bot + "\nAllow: /"));
 const llms = await readFile(path.join(root, "llms.txt"), "utf8");
 for (const app of catalog.apps) assert.ok(llms.includes("](" + app.url + ")"), "Discovery overview: " + app.name);
+for (const check of product.freeChecks) assert.ok(llms.includes("](" + check.url + ")"), check.name);
+assert.doesNotMatch(llms, /compliance\.neuralint\.io|workers\.dev/);
 assert.ok(llms.includes(origin + "/apps/catalog.json"));
 const notFound = await readFile(path.join(root, "404.html"), "utf8");
 assert.match(notFound, /name="robots" content="noindex"/);

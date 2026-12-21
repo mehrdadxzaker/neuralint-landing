@@ -208,7 +208,7 @@ await writeFile(path.join(outputDir, "llms.txt"),
   "# NeuralInt\n\n> Neural Intelligence Labs builds focused apps and researches AI agent environments.\n\n" +
   "Compare Persian handwriting with swipe typing, build focused work sessions, set up parent-initiated family announcements, or explore fashion search. Read requirements, paid-feature limits and release status before choosing an installation link. App Store prices vary by country; a free download does not imply that every feature is free.\n\n" +
   "## Apps\n\n" + appLines + "\n\n" +
-  "- [Rulemark](https://neuralint.io/rulemark/) offers eleven free business checks and sample plans for ten industries. Desktop access is by request.\n\n" +
+  "- [NeuralInt Compliance](https://neuralint.io/compliance/) offers eleven free checks, ten industry examples and a business workspace for tracking selected requirements. Review [coverage](https://neuralint.io/compliance/#limitations) and [plan availability](https://neuralint.io/compliance/#plans).\n\n" +
   "## Product information\n\n" +
   "- [Persian keyboards for iPhone and iPad](https://neuralint.io/persian-keyboards/): Compare offline swipe typing with Apple Pencil handwriting, compatibility and setup.\n" +
   "- [راهنمای صفحه‌کلید فارسی](https://neuralint.io/fa/): Persian-language comparison, App Store links and keyboard setup for Persian Swipe and Persian Ink.\n" +

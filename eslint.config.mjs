@@ -12,10 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // The static export contains copies of compiled files. Rulemark ships
+    // The static export contains copies of compiled files. NeuralInt Compliance ships
     // a production bundle from its own TypeScript and browser tests.
     "static-site/**",
-    "public/rulemark/assets/tools.js",
+    "public/compliance/assets/tools.js",
   ]),
 ]);
 

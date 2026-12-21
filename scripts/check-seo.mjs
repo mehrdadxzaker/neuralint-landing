@@ -100,11 +100,15 @@ while (pending.length) {
 for (const url of urls) assert.ok(reached.has(url), "Indexable page must be reachable from homepage: " + url);
 
 const directoryHtml = htmlByUrl.get(origin + "/apps/");
-assert.ok(directoryHtml.includes('href="/rulemark/"'), "Rulemark reachable from the product directory");
+assert.ok(directoryHtml.includes('href="/compliance/"'), "NeuralInt Compliance reachable from the product directory");
 for (const route of rulemarkRoutes) {
   const html = htmlByUrl.get(canonicalUrl(route.source));
-  assert.ok(html.includes("Request desktop access"), "Desktop requests available from all free checks");
-  assert.ok(html.includes('href="/rulemark/assets/public.css"'), "Business tools have their isolated stylesheet");
+  assert.ok(html.includes('id="plans"') && html.includes("Sign in or manage billing"), "Plan details available from all free checks");
+  const previous = route.output.replace(/^compliance/, "rulemark");
+  const alias = await readFile(path.join(root, previous), "utf8");
+  assert.ok(alias.includes('href="' + canonicalUrl(route.source) + '"') && alias.includes('name="robots" content="noindex"'));
+  assert.ok(!sitemap.includes("<loc>" + origin + "/" + previous.replace(/index\.html$/, "") + "</loc>"));
+  assert.ok(html.includes('href="/compliance/assets/public.css"'), "Business tools have their isolated stylesheet");
 }
 const homepage = htmlByUrl.get(origin + "/");
 // Portraits must render as descriptive static images, available without an image server.

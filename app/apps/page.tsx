@@ -96,11 +96,11 @@ export default function AppsPage() {
         <section className="apps-business" aria-labelledby="business-title">
           <div>
             <p className="eyebrow">For businesses</p>
-            <h2 id="business-title">Rulemark</h2>
+            <h2 id="business-title">NeuralInt Compliance</h2>
           </div>
           <p>Check a license renewal, review a policy or flag a shipping delay.
             Try eleven free checks in your browser and export a sample action plan.</p>
-          <a className="button secondary" href="/rulemark/">Try Rulemark <span aria-hidden="true">↗</span></a>
+          <a className="button secondary" href="/compliance/">Try a business check <span aria-hidden="true">↗</span></a>
         </section>
 
         <section className="apps-trust-band">

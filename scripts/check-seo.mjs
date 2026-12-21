@@ -104,6 +104,9 @@ assert.ok(directoryHtml.includes('href="/compliance/"'), "NeuralInt Compliance r
 for (const route of rulemarkRoutes) {
   const html = htmlByUrl.get(canonicalUrl(route.source));
   assert.ok(html.includes('id="plans"') && html.includes("Sign in or manage billing"), "Plan details available from all free checks");
+  assert.ok(html.includes('id="refunds"') && html.includes('href="#refunds"') && html.includes('mailto:mehrdadz@neuralint.io?subject=NeuralInt%20Compliance%20refund'));
+  assert.ok(html.includes("within 7 days of your first payment") && html.includes("Renewals are excluded") &&
+    html.includes("USD 49 monthly or USD 490 annually") && html.includes("Manage billing or cancel"));
   const previous = route.output.replace(/^compliance/, "rulemark");
   const alias = await readFile(path.join(root, previous), "utf8");
   assert.ok(alias.includes('href="' + canonicalUrl(route.source) + '"') && alias.includes('name="robots" content="noindex"'));

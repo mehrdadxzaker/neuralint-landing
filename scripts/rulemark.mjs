@@ -12,6 +12,26 @@ export const rulemarkRoutes = ["", ...topics.map(topic => "/" + topic)].map(suff
 }));
 const assets = ["main-street.png", "mark.svg", "public.css", "share.png", "tools.js"];
 
+// These terms belong to the hosted storefront. Keep them outside the plan
+// selector so they remain readable without JavaScript or an account.
+function billingTerms(page, tool) {
+  const end = "</section></main>";
+  assert.equal(page.split(end).length, 2);
+  assert.equal(page.includes('id="refunds"'), false);
+  const terms = `<section id="billing" class="boundaries" aria-labelledby="billing-heading"${tool ? ' style="width:100%"' : ""}>
+ <h2 id="billing-heading">Billing and refunds</h2>
+ <details open id="refunds"><summary>7-day refund on your first payment</summary>
+ <p>For a full refund, email <a style="overflow-wrap:anywhere" href="mailto:mehrdadz@neuralint.io?subject=NeuralInt%20Compliance%20refund">mehrdadz@neuralint.io</a> within 7 days of your first payment. This applies to both monthly and annual plans. Renewals are excluded from this guarantee.</p>
+ <p>Include your Stripe receipt number. Keep card details and account keys private. A full refund ends paid access and stops future renewals. Save a backup first.</p></details>
+ <details><summary>When will I be charged and get access?</summary>
+ <p>Choose USD 49 monthly or USD 490 annually, charged in full at checkout. Once Stripe confirms payment, open your <a href="${accounts}/account">account</a> to use the web app or download a desktop installer. Each subscription covers one business on one active browser or desktop.</p></details>
+ <details><summary>How do I stop my next payment?</summary>
+ <p>Your plan renews automatically. Before the next renewal, open your <a href="${accounts}/account">account</a>, choose <strong>Manage billing or cancel</strong> and confirm cancellation in Stripe. You keep access through the paid term. To request a refund, follow the instructions above.</p></details>
+</section>`;
+  return page.replace(end, () => "</section>" + terms + "</main>")
+    .replace('<a href="#top">Back to top', '<a href="#refunds">Refunds</a><a href="#top">Back to top');
+}
+
 async function exactDirectory(dir, expected) {
   assert.deepEqual((await readdir(dir)).sort(), [...expected].sort(), "Unexpected product file in " + dir);
   assert.ok((await lstat(dir)).isDirectory());
@@ -48,7 +68,8 @@ export async function exportRulemark(out) {
     assert.doesNotMatch(page.replaceAll(accounts, ""), /Request desktop access|private testing|pilot|beta|<iframe|<form\b|(?:href|src)="\/assets\/|stripe\.com|workers\.dev|noindex/);
     const to = path.join(out, route.output);
     await mkdir(path.dirname(to), { recursive: true });
-    await writeFile(to, page.replace("</head>", publisherTag + "</head>"));
+    const published = billingTerms(page, route.source !== "/compliance");
+    await writeFile(to, published.replace("</head>", publisherTag + "</head>"));
     // Keep old tool URLs and example links working. Never accept a destination
     // or arbitrary query data from a visitor.
     const destination = route.source + "/";
@@ -64,7 +85,7 @@ const target = new URL("${destination}", location.origin);
 const from = new URLSearchParams(location.search);
 if (/^[a-f0-9]{32}$/.test(from.get("ref"))) target.searchParams.set("ref", from.get("ref"));
 if (/^[AB]$/.test(from.get("v"))) target.searchParams.set("v", from.get("v"));
-if (/^#(?:sample|how|coverage|limitations|free-checks|privacy|examples|plans|review-(?:${topics.join("|")}))$/.test(location.hash)) target.hash = location.hash;
+if (/^#(?:sample|how|coverage|limitations|free-checks|privacy|examples|plans|billing|refunds|review-(?:${topics.join("|")}))$/.test(location.hash)) target.hash = location.hash;
 if (location.hash === "#desktop") target.hash = "#plans";
 location.replace(target.href);
 </script></head><body><a href="${destination}">Open NeuralInt Compliance</a></body></html>`;

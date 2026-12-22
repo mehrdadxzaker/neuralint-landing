@@ -54,6 +54,7 @@ export async function exportRulemark(out) {
     if (asset === "tools.js") {
       const js = await readFile(source, "utf8");
       assert.ok(js.includes(accounts));
+      assert.doesNotMatch(js, /OPENAI_ADS_CONVERSIONS_API_KEY|bzr(?:cdn)?\.openai\.com|oaiq\(/);
       assert.doesNotMatch(js.replaceAll(accounts, ""), /\/api\/(?:interest|withdraw)|\.rulemarklink|GITHUB_TOKEN|app\.asar|workers\.dev|METADATA_SIGN|sk_(?:live|test)_/);
     }
     const destination = path.join(out, "compliance/assets", asset);
@@ -68,7 +69,9 @@ export async function exportRulemark(out) {
     assert.ok((await lstat(source)).isFile(), source);
     const page = await readFile(source, "utf8");
     assert.ok(page.includes('href="https://neuralint.io' + route.source + '/"'), route.source);
-    assert.ok(page.includes('src="/compliance/assets/tools.js"') && page.includes("connect-src " + accounts + "/offer;"), route.source);
+    assert.ok(page.includes('src="/compliance/assets/tools.js"') &&
+      page.includes("connect-src " + accounts + "/offer " + accounts + "/measurement;"), route.source);
+    assert.ok(page.includes('id="ad-choice"') && page.includes('name="referrer" content="no-referrer"'), route.source);
     assert.ok(page.includes('href="' + accounts + '/account"') && page.includes('id="plans"'));
     assert.doesNotMatch(page.replaceAll(accounts, ""), /Request desktop access|private testing|pilot|beta|<iframe|<form\b|(?:href|src)="\/assets\/|stripe\.com|workers\.dev|noindex/);
     const to = path.join(out, route.output);

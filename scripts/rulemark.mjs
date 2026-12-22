@@ -1,5 +1,5 @@
 // Standalone browser checks are exported from NeuralInt Compliance's public-only build.
-// Keep private releases, generated rules, operator tools and signups out of Pages.
+// Pages holds only the public client. All contact records stay in the mail Worker.
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile, copyFile, lstat, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -69,8 +69,10 @@ export async function exportRulemark(out) {
     assert.ok((await lstat(source)).isFile(), source);
     const page = await readFile(source, "utf8");
     assert.ok(page.includes('href="https://neuralint.io' + route.source + '/"'), route.source);
+    const signup = route.source !== "/compliance" && route.source !== "/compliance/benefits"
+      ? " " + accounts + "/acquisition/subscribe" : "";
     assert.ok(page.includes('src="/compliance/assets/tools.js"') &&
-      page.includes("connect-src " + accounts + "/offer " + accounts + "/measurement;"), route.source);
+      page.includes("connect-src " + accounts + "/offer " + accounts + "/measurement" + signup + ";"), route.source);
     assert.ok(page.includes('id="ad-choice"') && page.includes('name="referrer" content="no-referrer"'), route.source);
     assert.ok(page.includes('href="' + accounts + '/account"') && page.includes('id="plans"'));
     assert.doesNotMatch(page.replaceAll(accounts, ""), /Request desktop access|private testing|pilot|beta|<iframe|<form\b|(?:href|src)="\/assets\/|stripe\.com|workers\.dev|noindex/);

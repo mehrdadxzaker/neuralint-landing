@@ -103,7 +103,8 @@ const directoryHtml = htmlByUrl.get(origin + "/apps/");
 assert.ok(directoryHtml.includes('href="/compliance/"'), "NeuralInt Compliance reachable from the product directory");
 for (const route of rulemarkRoutes) {
   const html = htmlByUrl.get(canonicalUrl(route.source));
-  assert.ok(html.includes('id="plans"') && html.includes("Sign in or manage billing"), "Plan details available from all free checks");
+  assert.ok(html.includes('id="plans"') && html.includes('href="https://compliance.neuralint.io/account">Sign in for invoices and billing</a>'), "Plan details available from all free checks");
+  assert.ok(html.includes("Where can I download an invoice or change my card?") && html.includes("invoice history"), "Invoice instructions available from all free checks");
   assert.ok(html.includes('id="refunds"') && html.includes('href="#refunds"') && html.includes('mailto:mehrdadz@neuralint.io?subject=NeuralInt%20Compliance%20refund'));
   assert.ok(html.includes("within 7 days of your first payment") && html.includes("Renewals are excluded") &&
     html.includes("USD 49 monthly or USD 490 annually") && html.includes("Manage billing or cancel"));

@@ -26,6 +26,8 @@ function billingTerms(page, tool) {
  <p>Include your Stripe receipt number. Keep card details and account keys private. A full refund ends paid access and stops future renewals. Save a backup first.</p></details>
  <details><summary>When will I be charged and get access?</summary>
  <p>Choose USD 49 monthly or USD 490 annually, charged in full at checkout. Once Stripe confirms payment, open your <a href="${accounts}/account">account</a> to use the web app or download a desktop installer. Each subscription covers one business on one active browser or desktop.</p></details>
+ ${tool ? `<details><summary>Where can I download an invoice or change my card?</summary>
+ <p>Sign in to <a href="${accounts}/account" referrerpolicy="no-referrer">your account</a> and choose <strong>Manage billing or cancel</strong>. In Stripe, open a payment in your invoice history to download its invoice. You can also update the card for your next renewal.</p></details>` : ""}
  <details><summary>How do I stop my next payment?</summary>
  <p>Your plan renews automatically. Before the next renewal, open your <a href="${accounts}/account">account</a>, choose <strong>Manage billing or cancel</strong> and confirm cancellation in Stripe. You keep access through the paid term. To request a refund, follow the instructions above.</p></details>
 </section>`;

@@ -21,7 +21,7 @@ type SectionLink = {
 type AppLegalPageProps = {
   app?: NeuralIntApp;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   lede: string;
   updated: string;
   sections: SectionLink[];

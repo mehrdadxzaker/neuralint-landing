@@ -1,3 +1,5 @@
+import { mac } from "../../../content/mac";
+import { MacLicenseHelp } from "../../../components/MacHelp";
 import type { Metadata } from "next";
 import { AppLegalPage, AppPageLinks, LegalSection } from "../../../components/AppLegalPage";
 import { getApp } from "../../../content/apps";
@@ -10,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 const sections = [
+  { id: "direct-mac", label: "Direct download and billing" },
   { id: "folder-access", label: "Choose folders" },
   { id: "recovery", label: "Restore a cache" },
   { id: "background", label: "Background checks" },
@@ -19,7 +22,8 @@ const sections = [
 export default function ScrubSupportPage() {
   return <AppLegalPage app={app} eyebrow="Scrub · Support" title="Scrub for AI Agents Support"
     lede="Open Scrub from Applications, then click the brush icon in the Mac menu bar."
-    updated="December 8, 2026" sections={sections}>
+    updated="December 27, 2026" sections={sections}>
+    <MacLicenseHelp release={mac.scrub} />
     <LegalSection id="folder-access" title="Choose folders">
       <p>In <strong>Scrub settings</strong>, select <strong>Choose folders</strong>. Choose the containing folder of a supported
         app cache so Scrub can check it. You can also select a folder to see what is using storage there.</p>

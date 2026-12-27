@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { persianInkRelease } from "../apps/persian-ink/release";
+import { mac, type MacRelease } from "./mac";
 
 export const siteOrigin = "https://neuralint.io";
 export type AppSlug = "ava" | "persian-ink" | "persian-swipe" | "trailhead" | "lady" | "linkedfull" | "scrub";
@@ -13,6 +14,7 @@ export type AppInfo = {
   operatingSystem: string;
   image: string;
   storeUrl: string;
+  mac?: MacRelease;
   available: boolean;
   price: number;
   pricing: string;
@@ -27,18 +29,19 @@ export type AppInfo = {
   schemaType?: "SoftwareApplication";
 };
 
-// Released apps follow Apple's US listings. Avā is explicitly marked as testing without an install or purchase offer.
-// Persian Ink availability follows the same gate as its visible download button.
+// available, price and storeUrl refer to Apple's US listings. Each direct
+// release has its own gate, independent of App Store review.
 export const apps: AppInfo[] = [
   {
     slug: "ava", name: "Avā", listingName: "Avā",
     accentLabel: "Persian dictation, captions, and dubbing",
-    description: "Turn speech into editable Persian text, make captions, or give a Persian video an English soundtrack. Dictation and captions run on your Mac after model setup.",
+    description: mac.ava.preview ? "A preview of Avā for Mac, a workspace for Persian dictation, captions and English dubbing. This build is limited to existing projects."
+      : "Turn speech into editable Persian text, make captions, or give a Persian video an English soundtrack. Dictation and captions run on your Mac after model setup.",
     category: "ProductivityApplication", operatingSystem: "macOS 26 or later on a Mac with Apple silicon",
     schemaType: "SoftwareApplication", image: "/apps/ava/app-icon.png", storeUrl: "",
     available: false, availabilityStatus: "testing", availabilityLabel: "App Store release in preparation", price: 0,
-    pricing: "The planned U.S. monthly subscription is $9.99. Eligible subscribers get a free three-day trial. Apple shows the local price and renewal terms before you confirm.",
-    requirements: "A Mac with Apple silicon and macOS 26 or later. Model setup, purchases, and restoration need internet access. Available memory and storage can limit processing. Dictation recordings are limited to 29 seconds.",
+    mac: mac.ava, pricing: mac.ava.pricing,
+    requirements: "A Mac with Apple silicon and macOS 26 or later. The direct download includes the Persian speech model. Available memory and storage can limit processing. Dictation recordings are limited to 29 seconds.",
     features: [
       "Record Persian dictation, listen back, edit the transcription, and copy or export the reviewed text.",
       "Import audio or video, edit caption text and timing, and export a transcript, SRT, WebVTT, or captions on supported videos.",
@@ -46,13 +49,17 @@ export const apps: AppInfo[] = [
       "Dub a Persian video into English on your Mac. Optional cloud dubbing uses your own OpenAI project key.",
       "Save projects containing your media, text revisions, and captions to return to later.",
     ],
-    steps: [
-      "Open Setup & access and download the Persian speech recognition model from Apple.",
-      "Finish model setup, then choose a subscription or start the three-day trial if Apple shows you are eligible.",
+    steps: mac.ava.preview ? [
+      "Check the system requirements and read the download warning. If macOS blocks the app, leave security protections enabled and contact support.",
+      "Open an existing Avā project, edit it, then save or export your work.",
+      "New speech processing requires a license. Purchases and activation are currently closed.",
+    ] : [
+      "For the direct download, save your private license key before checkout. After payment, enter the key in Avā while connected to the internet.",
+      "Check that the Persian speech model is ready in Setup & access. The Mac App Store version downloads the model from Apple separately.",
       "Record dictation, import a file for captions, or listen to a Mac app. Review the result before saving or exporting.",
     ],
     questions: [
-      { question: "Where is speech processed?", answer: "Dictation and captions run on your Mac after you download the Persian model from Apple. If you use cloud dubbing, Avā asks before sending selected audio and related text to OpenAI." },
+      { question: "Where is speech processed?", answer: "Dictation and captions run on your Mac. Optional cloud dubbing asks permission to send selected audio and related text to OpenAI. OpenAI bills your project separately." },
       { question: "Which audio is included in live captions?", answer: "Avā listens to the Mac app you select. Other audible tabs or windows in that app can contribute audio. The microphone stays off." },
     ], hasLocalPolicies: true, hasReviewGuide: false,
   },
@@ -141,21 +148,22 @@ export const apps: AppInfo[] = [
   },
   {
     slug: "scrub", name: "Scrub", listingName: "Scrub for AI Agents",
-    accentLabel: "The scrub your mac is thirsty for working with AI",
-    description: "A Mac menu bar utility for cleaning up after AI projects. Scrub verified AI cache leftovers, find large files in folders you choose, and see memory use and listening TCP ports. Everything runs locally on your Mac.",
+    accentLabel: "Mac cleanup for AI projects",
+    description: "Clean up caches left by AI tools, find large files in folders you choose, and check memory use and listening ports from your Mac menu bar.",
     category: "UtilitiesApplication", operatingSystem: "macOS 14.0 or later",
     schemaType: "SoftwareApplication", image: "/apps/scrub/app-icon.png", storeUrl: "",
     available: false, price: 2.99, availabilityStatus: "testing",
     availabilityLabel: "Mac App Store release in preparation",
-    pricing: "Planned U.S. Mac App Store price is $2.99 as a one-time purchase. Local App Store prices may vary.",
+    mac: mac.scrub, pricing: mac.scrub.pricing,
     requirements: "macOS 14 or later. Choose which folders Scrub can inspect. Cleanup is available for supported cache locations you authorize.",
     features: [
       "Find large files in folders you choose",
-      "Scrub verified AI cache leftovers with a recovery window",
+      "Clean verified caches and restore them for at least three days",
       "See memory use and listening TCP ports from the menu bar",
       "Process storage and system readings locally on your Mac",
     ],
     steps: [
+      "For the direct download, save your private license key before checkout. After payment, enter the key in Scrub while connected to the internet.",
       "Open Scrub from Applications, then click the brush in the menu bar.",
       "Use Scrub settings to choose folders you want to inspect.",
       "Click Scrub to check resources and stage verified cache files for recovery.",
@@ -163,7 +171,7 @@ export const apps: AppInfo[] = [
     questions: [
       { question: "What can Scrub clean?", answer: "Scrub stages verified cache files in supported locations. Large files in the storage inventory are listed for you to review." },
       { question: "Can I recover a staged cache?", answer: "You can restore an eligible file for at least three days. Open Cache files and look under In recovery while the owning app is closed." },
-      { question: "Do I need an account?", answer: "Scrub runs locally on your Mac and requires no Scrub account." },
+      { question: "What leaves my Mac?", answer: "Folder names, cache contents and resource readings stay on your Mac. The direct version connects to NeuralInt to check your license." },
     ],
     hasLocalPolicies: true, hasReviewGuide: false,
   },
@@ -202,6 +210,7 @@ export function appMetadata(app: AppInfo): Metadata {
 
 export function productStructuredData(app: AppInfo) {
   const url = appUrl(app);
+  const direct = app.mac?.ready ? app.mac : null;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -209,8 +218,16 @@ export function productStructuredData(app: AppInfo) {
         "@type": app.schemaType ?? "MobileApplication", "@id": url + "#app", name: app.listingName,
         url, description: app.description, applicationCategory: app.category,
         operatingSystem: app.operatingSystem, image: siteOrigin + app.image,
-        featureList: app.features, publisher: { "@id": siteOrigin + "/#organization" },
-        ...(app.available ? { installUrl: app.storeUrl, offers: { "@type": "Offer", price: app.price, priceCurrency: "USD", url: app.storeUrl } } : {}),
+        featureList: app.mac?.preview ? [app.mac.preview.access] : app.features, publisher: { "@id": siteOrigin + "/#organization" },
+        ...(direct ? {
+          installUrl: direct.downloadUrl,
+          offers: direct.plans.map(plan => ({
+            "@type": "Offer", name: plan.label, price: plan.priceUSD, priceCurrency: "USD", url: plan.url,
+            ...(plan.term === "monthly" ? { priceSpecification: {
+              "@type": "UnitPriceSpecification", price: plan.priceUSD, priceCurrency: "USD", billingDuration: "P1M",
+            } } : {}),
+          })),
+        } : app.available ? { installUrl: app.storeUrl, offers: { "@type": "Offer", price: app.price, priceCurrency: "USD", url: app.storeUrl } } : {}),
       },
       {
         "@type": "BreadcrumbList", "@id": url + "#breadcrumbs",

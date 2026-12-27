@@ -82,7 +82,7 @@ const currentProjects = [
   },
   ...apps.map((app) => ({
     title: app.listingName,
-    status: app.available ? null : "In development",
+    status: app.mac?.ready ? "Direct download" : app.mac?.preview ? "Limited Mac preview" : app.available ? null : "In development",
     description: app.description,
     image: app.image,
     alt: app.name + " app icon",

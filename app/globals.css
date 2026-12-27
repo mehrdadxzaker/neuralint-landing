@@ -2797,3 +2797,81 @@ a {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Direct Mac distribution uses the same typography and controls as the app directory. */
+.legal-main:has(.mac-title) { padding-top: clamp(32px, 4.4vw, 58px); }
+.legal-heading:has(.mac-title) { max-width: 840px; }
+.legal-heading:has(.mac-title) .eyebrow { margin-bottom: 20px; }
+.legal-heading:has(.mac-title) .legal-lede { margin-top: 18px; font-size: clamp(18px, 1.7vw, 22px); }
+.mac-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  font-size: clamp(34px, 7.6vw, 82px);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.mac-title img {
+  flex: none;
+  width: clamp(68px, 9vw, 98px);
+  height: auto;
+  border-radius: 23%;
+}
+.mac-purchase {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.55;
+  scroll-margin-top: 28px;
+}
+.mac-purchase p { color: var(--copy); max-width: 90ch; margin: 0; }
+.mac-download, .mac-links, .mac-price, .mac-saving {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+.mac-download { align-items: center; margin-bottom: 12px; }
+.mac-download strong { font-size: 17px; color: var(--app-accent); }
+.mac-download > span { color: var(--muted); }
+.mac-notice { margin: 0 0 20px; border-inline-start: 2px solid var(--app-accent); padding-inline-start: 16px; }
+.mac-notice h2, .mac-planned { color: var(--app-accent); font-size: 17px; font-weight: 600; }
+.mac-notice p { margin-top: 5px; color: var(--ink); }
+.mac-purchase .mac-checksum { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.mac-checksum code { margin-inline-start: 4px; font-size: 12px; }
+.mac-planned { margin-top: 28px; }
+.mac-planned + .mac-plans { margin-top: 10px; }
+.mac-purchase .button { font-size: 14px; gap: 10px; }
+.mac-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 24px 16px;
+  padding-block: 22px;
+  border-block: 1px solid var(--line);
+}
+.mac-plan { display: flex; flex-direction: column; align-items: flex-start; }
+.mac-plan + .mac-plan { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(20px, 4vw, 44px); }
+.mac-plan h2 { margin: 0; font-size: 16px; font-weight: 550; }
+.mac-price { gap: 0 10px; align-items: baseline; margin: 4px 0 6px; }
+.mac-price > span:not(.mac-saving) {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.mac-price small { font-size: 15px; color: var(--muted); }
+.mac-saving { order: 1; gap: 7px; font-size: 15px; }
+.mac-saving s { color: var(--muted); }
+.mac-saving strong { color: var(--app-accent); }
+.mac-plan p { margin-bottom: auto; }
+.mac-plan .button { margin-top: 18px; }
+.mac-links { margin-top: 10px; }
+.mac-links a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 660px) {
+  .mac-plans { grid-template-columns: 1fr; gap: 18px; padding-block: 18px; }
+  .mac-plan + .mac-plan { padding: 18px 0 0; border-inline-start: none; border-top: 1px solid var(--line); }
+  .mac-plan .button { margin-top: 12px; align-self: stretch; }
+  .mac-purchase .button { width: 100%; }
+  .mac-price { margin: 2px 0 4px; }
+  .mac-purchase { margin-top: 18px; }
+}

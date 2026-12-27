@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 const capabilities: Record<string, string[]> = {
   ava: ["Apple silicon · macOS 26+", "Local speech recognition", "File and live captions"],
+  scrub: ["macOS 14+", "Cache recovery", "Local scans"],
   "persian-ink": ["Apple Pencil", "Offline after setup", "US$1.99 once"],
   "persian-swipe": ["Persian swipe typing", "On-device learning", "No Full Access"],
   trailhead: ["Focus timer", "Screen Time", "Live Activities"],
@@ -80,13 +81,15 @@ export default function AppsPage() {
               <div className="app-card-content">
                 <p className="app-card-summary"><PersianText text={app.description} /></p>
                 <div className="app-capabilities">
-                  {!app.available && <span>{app.availabilityLabel ?? "Not yet available"}</span>}
+                  {app.mac ? <span>{app.mac.ready ? "Direct download" : app.mac.preview ? "Limited Mac preview" : "Direct download coming soon"}</span>
+                    : !app.available && <span>{app.availabilityLabel ?? "Not yet available"}</span>}
                   {(capabilities[app.slug] ?? app.features.slice(0, 3)).map((capability) => (
                     <span key={capability}>{capability}</span>
                   ))}
                 </div>
               </div>
               {app.hasLocalPolicies && <div className="app-card-links">
+                  {app.mac && <a href={appUrl(app) + "#pricing"}>{app.mac.ready ? "Download and pricing" : app.mac.preview ? "Preview download and pricing" : "Planned pricing"}</a>}
                   <a href={appUrl(app) + "privacy/"} aria-label={`Privacy for ${app.name}`}>Privacy</a>
                   <a href={appUrl(app) + "support/"} aria-label={`Support for ${app.name}`}>Support</a>
               </div>}

@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 
 const sections = [
   { id: "agreement", label: "Agreement" },
-  { id: "subscriptions", label: "Subscriptions" },
+  { id: "direct-mac", label: "Direct Mac purchases" },
+  { id: "subscriptions", label: "App Store subscriptions" },
   { id: "acceptable-use", label: "Acceptable use" },
   { id: "services", label: "Third-party services" },
   { id: "safety", label: "Safety and availability" },
@@ -28,15 +29,15 @@ export default function AppTermsPage() {
       eyebrow="NeuralInt apps · Terms"
       title="Clear terms for useful software."
       lede="These terms apply to Trailhead, Lady, and consumer apps published under the NeuralInt product identity. Apple's licensed application terms also apply to downloads from the App Store."
-      updated="November 24, 2026"
+      updated="December 27, 2026"
       sections={sections}
     >
       <LegalSection id="agreement" title="Agreement and license">
         <p>
-          By downloading or using a NeuralInt app, you agree to these terms and
-          Apple&apos;s Standard End User License Agreement. NeuralInt grants you a
-          limited, personal, non-transferable license to use the app on Apple devices
-          associated with your Apple Account, subject to those terms.
+          By downloading or using a NeuralInt app, you agree to these terms.
+          NeuralInt grants you a limited, personal, non-transferable license to use the app.
+          For App Store downloads, Apple&apos;s Standard End User License Agreement
+          also applies and covers devices associated with your Apple Account.
         </p>
         <LegalCallout>
           Apple&apos;s Standard EULA is available at
@@ -44,7 +45,22 @@ export default function AppTermsPage() {
         </LegalCallout>
       </LegalSection>
 
-      <LegalSection id="subscriptions" title="Trials and auto-renewing subscriptions">
+      <LegalSection id="direct-mac" title="Direct Mac purchases">
+        <p>These terms cover direct downloads of <a href="/apps/ava/#pricing">Avā</a> and
+          {" "}<a href="/apps/scrub/#pricing">Scrub for AI Agents</a> from NeuralInt outside the Mac App Store.
+          Install at your own risk and keep macOS security protections enabled.</p>
+        <p>A paid license covers the selected app. Save the private license key before paying through
+          Stripe. Use it for account access and activation. Both plans require an internet connection for
+          activation and periodic license checks. Apple handles App Store purchases separately.</p>
+        <p>Checkout shows the amount in USD. Payment is due at purchase with no free trial.
+          A one-time license has no recurring charge. A monthly subscription renews automatically
+          until you cancel. To stop renewal, open the license and billing link on your app’s page before
+          the next charge. Deleting the app does not cancel a subscription.</p>
+        <p>For billing or refund questions, email <a href="mailto:mehrdadz@neuralint.io">mehrdadz@neuralint.io</a>.
+          Keep your license key and card details private.</p>
+      </LegalSection>
+
+      <LegalSection id="subscriptions" title="App Store trials and auto-renewing subscriptions">
         <ul>
           <li>The purchase sheet shows the trial duration, price, billing period, and localized terms before confirmation.</li>
           <li>Payment is charged to the Apple Account after the trial unless canceled.</li>

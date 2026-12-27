@@ -5,5 +5,5 @@ const app = getApp("ava");
 export const metadata = appMetadata(app);
 
 export default function AvaPage() {
-  return <AppProductPage app={app} updated="December 11, 2026" />;
+  return <AppProductPage app={app} updated="December 27, 2026" />;
 }

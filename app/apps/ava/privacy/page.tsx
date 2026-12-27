@@ -1,3 +1,4 @@
+import { MacLicensePrivacy } from "../../../components/MacHelp";
 import type { Metadata } from "next";
 import { AppLegalPage, AppPageLinks, LegalSection } from "../../../components/AppLegalPage";
 import { getApp } from "../../../content/apps";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 const sections = [
   { id: "content", label: "Speech and projects" },
   { id: "cloud-dubbing", label: "Optional OpenAI dubbing" },
+  { id: "direct-mac", label: "Direct purchases" },
   { id: "apple", label: "Models and Apple services" },
   { id: "diagnostics", label: "Local diagnostics" },
   { id: "retention", label: "Retention and sharing" },
@@ -21,11 +23,11 @@ const sections = [
 export default function AvaPrivacyPage() {
   return <AppLegalPage app={app} eyebrow="Avā · Privacy" title="Avā Privacy Policy"
     lede="This policy covers speech tools and optional cloud dubbing in Avā for Mac."
-    updated="December 11, 2026" sections={sections}>
+    updated="December 27, 2026" sections={sections}>
     <LegalSection id="content" title="Speech and project content">
       <p>Avā processes dictation, captions, and Persian-to-English video dubbing on your Mac.
         Recordings, imported media, transcripts, and captions stay on your Mac until you share them,
-        save them to a synced location, or turn on optional cloud dubbing. Avā requires no separate account.</p>
+        save them to a synced location, or turn on optional cloud dubbing.</p>
       <p>Avā uses the microphone when you start dictation and grant macOS permission. You can revoke that
         permission in System Settings. You choose which media files and project folders Avā can access.</p>
       <p>For live captions, Avā uses macOS screen and system audio recording access to listen to the app you choose,
@@ -48,10 +50,11 @@ export default function AvaPrivacyPage() {
         Retention depends on the API and your project settings. Review OpenAI&apos;s controls for retention and deletion.
         {" "}<a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a>.</p>
     </LegalSection>
+    <MacLicensePrivacy />
     <LegalSection id="apple" title="Models and Apple services">
-      <p>Avā downloads the Persian recognition model through Apple&apos;s hosted asset service. Downloads and updates
+      <p>The direct version includes the Persian recognition model. The Mac App Store version downloads it through Apple&apos;s hosted asset service. Downloads and updates
         require an internet connection. Apple operates the service under its own privacy terms. Avā uses the installed model locally.</p>
-      <p>Apple processes trials and purchases through StoreKit. Avā receives verified purchase and access information
+      <p>For the Mac App Store version, Apple processes trials and purchases through StoreKit. Avā receives verified purchase and access information
         to unlock features, restore purchases, and handle expiry and refunds. Avā may keep local access and pending-purchase
         records in macOS Keychain. NeuralInt does not receive payment-card details or your Apple Account password.</p>
     </LegalSection>

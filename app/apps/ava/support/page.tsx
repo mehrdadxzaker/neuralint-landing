@@ -1,3 +1,5 @@
+import { mac } from "../../../content/mac";
+import { MacLicenseHelp } from "../../../components/MacHelp";
 import type { Metadata } from "next";
 import { AppLegalPage, AppPageLinks, LegalSection } from "../../../components/AppLegalPage";
 import { getApp } from "../../../content/apps";
@@ -6,27 +8,30 @@ const app = getApp("ava");
 export const metadata: Metadata = {
   alternates: { canonical: "/apps/ava/support/" },
   title: "Avā Support",
-  description: "Get help with Persian dictation, captions, dubbing, model setup, and App Store subscriptions in Avā for Mac.",
+  description: "Get help with Persian dictation, captions, dubbing, model setup, and billing in Avā for Mac.",
 };
 
 const sections = [
+  { id: "direct-mac", label: "Direct download and billing" },
   { id: "setup", label: "Set up recognition" },
   { id: "dictation", label: "Record dictation" },
   { id: "captions", label: "File and live captions" },
   { id: "dubbing", label: "Dubbing" },
-  { id: "access", label: "Trial and subscriptions" },
+  { id: "access", label: "Mac App Store access" },
   { id: "contact", label: "Get help" },
 ];
 
 export default function AvaSupportPage() {
   return <AppLegalPage app={app} eyebrow="Avā · Support" title="Avā Support"
     lede="Get help with Persian dictation, captions, and dubbing on your Mac."
-    updated="December 11, 2026" sections={sections}>
+    updated="December 27, 2026" sections={sections}>
+    <MacLicenseHelp release={mac.ava} />
     <LegalSection id="setup" title="Set up Persian recognition">
-      <p>Avā requires a Mac with Apple silicon and macOS 26 or later. Open <strong>Setup &amp; access</strong>,
+      <p>Avā requires a Mac with Apple silicon and macOS 26 or later. The direct download includes the Persian recognition model.</p>
+      <p>For the Mac App Store version, open <strong>Setup &amp; access</strong>,
         connect to the internet, and choose <strong>Download models</strong> to install the Persian Whisper model.
         Wait for installation and verification to finish. You can also find model setup in Settings.</p>
-      <p>Avā displays the download size. If setup stops early, check your internet connection and available storage,
+      <p>For downloads from Apple, Avā displays the download size. If setup stops early, check your internet connection and available storage,
         then use the setup controls to try again.</p>
     </LegalSection>
     <LegalSection id="dictation" title="Record and review Persian speech">
@@ -53,7 +58,7 @@ export default function AvaSupportPage() {
         Avā asks before sending selected audio and related text to OpenAI, which bills usage to your project.
         You can remove the key in Dubbing. <a href="/apps/ava/privacy/#cloud-dubbing">Cloud dubbing privacy details</a>.</p>
     </LegalSection>
-    <LegalSection id="access" title="Trial, subscription, and restore">
+    <LegalSection id="access" title="Mac App Store trial, subscription and restore">
       <p>Open <strong>Setup &amp; access</strong> to view subscriptions. Eligible subscribers can start a three-day free trial.
         Apple shows the price and renewal terms before you confirm. After a trial or subscription ends, you can still edit
         existing projects and export completed work.</p>

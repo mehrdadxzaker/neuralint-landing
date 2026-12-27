@@ -222,7 +222,40 @@ for (const app of catalog.apps) {
   // Do not invent reviews or ratings to qualify for a Google rich result.
   assert.equal(entity.aggregateRating, undefined);
   assert.equal(entity.review, undefined);
-  if (app.availability === "available") {
+  if (app.availability === "preview") {
+    const html = htmlByUrl.get(app.url);
+    assert.equal(app.distribution, "direct");
+    assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/" + app.slug);
+    assert.ok(html.includes('href="' + app.downloadUrl + '"'));
+    assert.ok(html.includes(app.preview.sha256));
+    assert.equal(app.purchasesAvailable, false);
+    assert.equal(app.activationAvailable, false);
+    assert.equal(app.priceUSD, null);
+    assert.equal(app.offers, undefined);
+    assert.equal(entity.installUrl, undefined);
+    assert.equal(entity.offers, undefined);
+    assert.deepEqual(entity.featureList, [app.preview.access]);
+    assert.doesNotMatch(html, /https:\/\/mac\.neuralint\.io\/(buy|account)\//);
+  } else if (app.distribution === "direct") {
+    const base = "https://mac.neuralint.io";
+    const html = htmlByUrl.get(app.url);
+    assert.equal(app.availability, "available");
+    assert.equal(app.downloadUrl, base + "/download/" + app.slug);
+    assert.equal(entity.installUrl, app.downloadUrl);
+    assert.ok(html.includes('href="' + app.downloadUrl + '"'));
+    assert.ok(html.includes('href="' + base + "/account/" + app.slug + '"'));
+    assert.deepEqual(app.offers.map(o => o.term), ["monthly", "once"]);
+    assert.equal(entity.offers.length, 2);
+    for (const [index, plan] of app.offers.entries()) {
+      const offer = entity.offers[index];
+      assert.equal(offer.price, plan.priceUSD);
+      assert.equal(offer.priceCurrency, "USD");
+      assert.equal(offer.url, base + "/buy/" + app.slug + "/" + plan.term);
+      assert.equal(offer.url, plan.url);
+      assert.ok(html.includes('href="' + plan.url + '"'));
+      assert.equal(offer.priceSpecification?.billingDuration, plan.term === "monthly" ? "P1M" : undefined);
+    }
+  } else if (app.availability === "available") {
     assert.equal(entity.installUrl, app.downloadUrl);
     assert.equal(entity.offers.price, app.priceUSD);
     assert.equal(entity.offers.priceCurrency, "USD");
@@ -230,6 +263,7 @@ for (const app of catalog.apps) {
     const storeLinks = [...htmlByUrl.get(app.url).matchAll(/href="([^"]+)"/g)].map(match => decode(match[1]));
     assert.ok(storeLinks.some(href => href.startsWith("https://apps.apple.com/") && new URL(href).pathname.endsWith("id" + storeId)), "Visible install path: " + app.name);
   } else {
+    assert.ok(!htmlByUrl.get(app.url).includes("https://mac.neuralint.io/"));
     assert.equal(entity.installUrl, undefined, "Unreleased app has no install offer");
     assert.equal(entity.offers, undefined, "Unreleased app has no purchase offer");
     assert.equal(app.downloadUrl, null);

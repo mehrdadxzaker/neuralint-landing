@@ -267,7 +267,16 @@ test("catalog apps have discoverable product destinations and truthful release d
     });
     const entity = entities.find(data => data["@type"] === app.applicationType);
     assert.equal(entity.url, app.url);
-    if (app.availability === "available") {
+    if (app.availability === "preview") {
+      assert.ok(html.includes('href="' + app.downloadUrl + '"'));
+      assert.equal(entity.installUrl, undefined);
+      assert.equal(entity.offers, undefined);
+      assert.equal(app.offers, undefined);
+    } else if (app.distribution === "direct") {
+      assert.equal(entity.installUrl, app.downloadUrl);
+      assert.deepEqual(entity.offers.map(o => [o.price, o.priceCurrency, o.url]),
+        app.offers.map(o => [o.priceUSD, "USD", o.url]));
+    } else if (app.availability === "available") {
       assert.equal(entity.installUrl, app.downloadUrl);
       assert.equal(entity.offers.price, app.priceUSD);
     } else {
@@ -346,26 +355,97 @@ test("the former Persian Swipe marketing URL redirects to its product page", asy
   assert.equal(new URL(response.headers.get("location"), "http://localhost").pathname, "/apps/persian-swipe/");
 });
 
-test("Avā exposes support and privacy for its first Mac release", async () => {
+test("Mac direct releases keep each app's prices, checkout and license links separate", async () => {
+  const catalog = await (await render("/apps/catalog.json")).json();
+  const directory = await (await render("/apps")).text();
+  const terms = await (await render("/apps/terms")).text();
+  assert.match(terms, /id="direct-mac"/);
+  assert.match(terms, /no free trial/);
+  for (const [slug, monthly, once, regular, discount] of [
+    ["ava", "8.33", "174.99", "249.99", "30"],
+    ["scrub", "4.99", "99", "120", "17.5"],
+  ]) {
+    const app = catalog.apps.find(a => a.slug === slug);
+    assert.equal(app.applicationType, "SoftwareApplication");
+    assert.ok(directory.includes('href="' + app.url + '#pricing"'));
+    const page = await (await render("/apps/" + slug)).text();
+    const support = await (await render("/apps/" + slug + "/support")).text();
+    const privacy = await (await render("/apps/" + slug + "/privacy")).text();
+    const section = page.match(/<section id="pricing"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section?.includes(">$" + monthly + "</span>"));
+    assert.ok(section.includes(">$" + once + "</span>"));
+    assert.match(section, /outside the Mac App Store/);
+    assert.match(section, /Keep macOS security protections enabled/);
+    assert.match(section, /periodic checks/);
+    assert.match(section, /no free trial/);
+    assert.match(section, /Stripe/);
+    assert.match(support, /private license key/);
+    assert.match(privacy, /Stripe/);
+    assert.ok(section.includes("$" + regular + "</s>"));
+    assert.ok(section.replaceAll("<!-- -->", "").includes(discount + "% off"));
+    if (app.availability !== "available") {
+      assert.match(section, /Planned pricing/);
+      assert.equal(app.offers, undefined);
+      assert.doesNotMatch(page + support + JSON.stringify(app), /https:\/\/mac\.neuralint\.io\/(buy|account)\//);
+    }
+    if (app.availability === "preview") {
+      assert.equal(slug, "ava");
+      assert.equal(app.distribution, "direct");
+      assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/ava");
+      assert.equal(app.purchasesAvailable, false);
+      assert.equal(app.activationAvailable, false);
+      assert.match(app.preview.sha256, /^[0-9a-f]{64}$/);
+      assert.ok(section.includes(app.preview.sha256));
+      assert.ok(section.includes(app.preview.size));
+      const cta = section.indexOf('href="' + app.downloadUrl + '"');
+      assert.ok(cta > 0);
+      const notice = section.slice(0, cta);
+      assert.match(notice, /Activation and purchases are not open yet/);
+      assert.match(notice, /open, edit and export existing Avā projects/);
+      assert.match(notice, /Paid processing features are unavailable/);
+      assert.match(notice, /at your own risk/);
+      assert.match(notice, /Keep macOS security protections enabled/);
+      assert.ok(notice.includes(app.preview.note));
+      if (app.preview.signing === "local") assert.match(notice, /locally signed and not notarized/);
+      if (app.preview.signing !== "notarized") assert.match(notice, /macOS may block it/);
+      assert.match(section.slice(cta), /Download Avā for Mac/);
+      assert.doesNotMatch(support, /Direct downloads and purchases from NeuralInt are coming soon/);
+    } else if (app.distribution === "direct") {
+      const base = "https://mac.neuralint.io";
+      assert.equal(app.availability, "available");
+      assert.equal(app.downloadUrl, base + "/download/" + slug);
+      assert.deepEqual(app.offers, [
+        { term: "monthly", priceUSD: Number(monthly), url: base + "/buy/" + slug + "/monthly" },
+        { term: "once", priceUSD: Number(once), url: base + "/buy/" + slug + "/once" },
+      ]);
+      for (const href of [app.downloadUrl, ...app.offers.map(o => o.url), base + "/account/" + slug]) {
+        assert.ok(section.includes('href="' + href + '"'));
+      }
+      assert.ok(support.includes('href="' + base + '/account/' + slug + '"'));
+      assert.doesNotMatch(section, /coming soon/);
+    } else {
+      assert.equal(app.availability, "testing");
+      assert.equal(app.downloadUrl, null);
+      assert.equal(app.offers, undefined);
+      assert.match(section, /Direct download coming soon/);
+      assert.doesNotMatch(page + support + JSON.stringify(app), /https:\/\/mac\.neuralint\.io/);
+    }
+  }
+});
+
+test("Avā keeps App Store restoration separate from direct Mac licenses", async () => {
   const product = await (await render("/apps/ava")).text();
   assert.match(product, /App Store release in preparation/);
   assert.match(product, /macOS 26/);
-  assert.match(product, /\$9\.99/);
-  assert.match(product, /three-day trial/);
+  assert.doesNotMatch(product, /\$9\.99|three-day trial/);
   assert.doesNotMatch(product, /Download Avā on the App Store/);
-
-  const catalog = await (await render("/apps/catalog.json")).json();
-  const ava = catalog.apps.find(app => app.slug === "ava");
-  assert.equal(ava.applicationType, "SoftwareApplication");
-  assert.equal(ava.availability, "testing");
-  assert.equal(ava.downloadUrl, null);
-  assert.equal(ava.priceUSD, null);
 
   const support = await render("/apps/ava/support");
   assert.equal(support.status, 200);
   const supportPage = await support.text();
   assert.match(supportPage, /Listen to Chrome/);
   assert.match(supportPage, /Restore Purchases/);
+  assert.match(supportPage, /three-day free trial/);
 
   const privacy = await render("/apps/ava/privacy");
   assert.equal(privacy.status, 200);

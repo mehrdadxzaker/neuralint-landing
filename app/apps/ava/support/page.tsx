@@ -1,4 +1,4 @@
-import { mac } from "../../../content/mac";
+import { mac, persianModel } from "../../../content/mac";
 import { MacLicenseHelp } from "../../../components/MacHelp";
 import type { Metadata } from "next";
 import { AppLegalPage, AppPageLinks, LegalSection } from "../../../components/AppLegalPage";
@@ -27,12 +27,15 @@ export default function AvaSupportPage() {
     updated="December 27, 2026" sections={sections}>
     <MacLicenseHelp release={mac.ava} />
     <LegalSection id="setup" title="Set up Persian recognition">
-      <p>Avā requires a Mac with Apple silicon and macOS 26 or later. The direct download includes the Persian recognition model.</p>
-      <p>For the Mac App Store version, open <strong>Setup &amp; access</strong>,
-        connect to the internet, and choose <strong>Download models</strong> to install the Persian Whisper model.
-        Wait for installation and verification to finish. You can also find model setup in Settings.</p>
-      <p>For downloads from Apple, Avā displays the download size. If setup stops early, check your internet connection and available storage,
-        then use the setup controls to try again.</p>
+      <p>Avā requires a Mac with Apple silicon and macOS 26 or later.</p>
+      <p>For the direct version, open <strong>Setup &amp; access</strong> in Avā and download the Persian speech
+        model. This separate {persianModel.size} download comes from {persianModel.host}. Leave 5.5 GB free for setup.
+        Wait for installation and verification to finish.
+        Avā uses the installed model on your Mac.</p>
+      <p className="mac-checksum">Model SHA-256 <code>{persianModel.sha256}</code></p>
+      <p>For the Mac App Store version, choose <strong>Download models</strong> in
+        {" "}<strong>Setup &amp; access</strong> to install the model from Apple.</p>
+      <p>If setup stops early, check your internet connection and available storage, then try again in Avā.</p>
     </LegalSection>
     <LegalSection id="dictation" title="Record and review Persian speech">
       <p>Allow microphone access in System Settings → Privacy &amp; Security → Microphone.

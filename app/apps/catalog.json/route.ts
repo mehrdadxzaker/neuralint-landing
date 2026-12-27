@@ -13,6 +13,7 @@ export function GET() {
       availability: app.mac?.preview ? "preview" : app.mac?.ready || app.available ? "available" : (app.availabilityStatus ?? "pending-approval"),
       downloadUrl: app.mac?.downloadUrl ?? (app.available ? app.storeUrl : null),
       priceUSD: app.available && !app.mac?.ready ? app.price : null,
+      ...(app.mac?.archive ? {archive: app.mac.archive} : {}),
       ...(app.mac?.preview ? {
         distribution: "direct", preview: app.mac.preview, purchasesAvailable: false, activationAvailable: false,
       } : app.mac?.ready ? {

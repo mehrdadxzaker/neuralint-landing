@@ -3,10 +3,9 @@ import type { MacRelease } from "../content/mac";
 
 export function MacLicenseHelp({ release }: { release: MacRelease }) {
   return <LegalSection id="direct-mac" title="Direct download and billing">
-    {release.preview ? <>
-      <p>Activation and purchases are not open yet. {release.preview.access}</p>
-      <p>{release.preview.note} <a href={"/apps/" + release.slug + "/#pricing"}>Review the download and checksum</a>.</p>
-    </> : !release.ready && <p>Direct downloads and purchases from NeuralInt are coming soon.</p>}
+    {release.preview ? <p>Activation and purchases are not open yet. {release.preview.access}</p>
+      : !release.ready && <p>Direct downloads and purchases from NeuralInt are coming soon.</p>}
+    {release.archive && <p>{release.archive.note} <a href={"/apps/" + release.slug + "/#pricing"}>Review the download and checksums</a>.</p>}
     <p>The direct version comes from NeuralInt outside the Mac App Store. Install it at your own risk.
       If macOS blocks the app, keep security protections enabled and contact support.</p>
     {!release.ready && <h3>When purchases open</h3>}

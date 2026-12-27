@@ -222,12 +222,23 @@ for (const app of catalog.apps) {
   // Do not invent reviews or ratings to qualify for a Google rich result.
   assert.equal(entity.aggregateRating, undefined);
   assert.equal(entity.review, undefined);
+  if (app.slug === "ava" && app.distribution === "direct") {
+    const html = htmlByUrl.get(app.url);
+    const button = html.indexOf('href="' + app.downloadUrl + '"');
+    assert.ok(button > 0, "Direct installer has a visible link");
+    const beforeDownload = html.slice(0, button);
+    assert.ok(beforeDownload.includes(app.archive.note), "Show code signing details before downloading");
+    assert.ok(beforeDownload.includes(app.archive.model.host));
+    assert.ok(beforeDownload.includes(app.archive.model.size));
+    assert.ok(html.includes(app.archive.sha256));
+    assert.ok(html.includes(app.archive.model.sha256));
+    assert.ok(html.includes('href="/apps/ava/support/#setup"'));
+  }
   if (app.availability === "preview") {
     const html = htmlByUrl.get(app.url);
     assert.equal(app.distribution, "direct");
     assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/" + app.slug);
     assert.ok(html.includes('href="' + app.downloadUrl + '"'));
-    assert.ok(html.includes(app.preview.sha256));
     assert.equal(app.purchasesAvailable, false);
     assert.equal(app.activationAvailable, false);
     assert.equal(app.priceUSD, null);

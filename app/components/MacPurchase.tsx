@@ -5,27 +5,32 @@ export default function MacPurchase({ name, system, release }: {
   system: string;
   release: MacRelease;
 }) {
-  const { plans, preview, downloadUrl, comparison, accountUrl } = release;
+  const { plans, archive, preview, downloadUrl, comparison, accountUrl } = release;
   return <section id="pricing" className="mac-purchase" aria-label={name + " direct download and pricing"}>
-    {preview && <div className="mac-notice" id="download-warning">
-      <h2>Activation and purchases are not open yet</h2>
-      <p>{preview.access}</p>
-      <p>{preview.note} Download directly from NeuralInt outside the Mac App Store at your own risk.
+    {archive && <div className="mac-notice" id="download-warning">
+      <h2>{preview ? "Activation and purchases are not open yet" : "Before you buy"}</h2>
+      <p>{preview ? preview.access : "Check that the app opens on your Mac before paying. A paid license is required for processing."}</p>
+      <p>{archive.note} Download directly from NeuralInt outside the Mac App Store at your own risk.
         Keep macOS security protections enabled.</p>
+      <p>Speech recognition requires a separate {archive.model.size} Persian model download
+        from {archive.model.host} in <a href={"/apps/" + release.slug + "/support/#setup"}>Setup &amp; access</a>.</p>
     </div>}
     <div className="mac-download">
       {downloadUrl
-        ? <a className="button primary" href={downloadUrl} aria-describedby={preview ? "download-warning" : undefined}>
+        ? <a className="button primary" href={downloadUrl} aria-describedby={archive ? "download-warning" : undefined}>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
             </svg>
             {"Download " + name + " for Mac"}
           </a>
         : <strong>Direct download coming soon</strong>}
-      <span>{preview && preview.size + " · "}{system}</span>
+      <span>{archive && archive.size + " " + archive.format + " · "}{system}</span>
     </div>
-    {preview
-      ? <p className="mac-checksum">SHA-256 <code>{preview.sha256}</code></p>
+    {archive
+      ? <>
+          <p className="mac-checksum">App SHA-256 <code>{archive.sha256}</code></p>
+          <p className="mac-checksum">Model SHA-256 <code>{archive.model.sha256}</code></p>
+        </>
       : <p>Installing {name} directly from NeuralInt outside the Mac App Store is at your own risk.
           Keep macOS security protections enabled. You need a paid license to use the app.</p>}
 

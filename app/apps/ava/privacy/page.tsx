@@ -1,4 +1,5 @@
 import { MacLicensePrivacy } from "../../../components/MacHelp";
+import { persianModel } from "../../../content/mac";
 import type { Metadata } from "next";
 import { AppLegalPage, AppPageLinks, LegalSection } from "../../../components/AppLegalPage";
 import { getApp } from "../../../content/apps";
@@ -14,7 +15,7 @@ const sections = [
   { id: "content", label: "Speech and projects" },
   { id: "cloud-dubbing", label: "Optional OpenAI dubbing" },
   { id: "direct-mac", label: "Direct purchases" },
-  { id: "apple", label: "Models and Apple services" },
+  { id: "apple", label: "Model downloads and Apple services" },
   { id: "diagnostics", label: "Local diagnostics" },
   { id: "retention", label: "Retention and sharing" },
   { id: "contact", label: "Contact and changes" },
@@ -51,9 +52,13 @@ export default function AvaPrivacyPage() {
         {" "}<a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a>.</p>
     </LegalSection>
     <MacLicensePrivacy />
-    <LegalSection id="apple" title="Models and Apple services">
-      <p>The direct version includes the Persian recognition model. The Mac App Store version downloads it through Apple&apos;s hosted asset service. Downloads and updates
-        require an internet connection. Apple operates the service under its own privacy terms. Avā uses the installed model locally.</p>
+    <LegalSection id="apple" title="Model downloads and Apple services">
+      <p>In the direct version, <strong>Setup &amp; access</strong> downloads the {persianModel.size} Persian speech
+        model separately from {persianModel.host}. GitHub receives your network request, including your IP address.
+        The model download sends no recordings, transcripts or project files. See
+        {" "}<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+      <p>The Mac App Store version downloads the model through Apple&apos;s hosted asset service.
+        Both versions use the installed model locally on your Mac.</p>
       <p>For the Mac App Store version, Apple processes trials and purchases through StoreKit. Avā receives verified purchase and access information
         to unlock features, restore purchases, and handle expiry and refunds. Avā may keep local access and pending-purchase
         records in macOS Keychain. NeuralInt does not receive payment-card details or your Apple Account password.</p>

@@ -2836,7 +2836,8 @@ a {
 .mac-notice { margin: 0 0 20px; border-inline-start: 2px solid var(--app-accent); padding-inline-start: 16px; }
 .mac-notice h2, .mac-planned { color: var(--app-accent); font-size: 17px; font-weight: 600; }
 .mac-notice p { margin-top: 5px; color: var(--ink); }
-.mac-purchase .mac-checksum { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.mac-notice a { text-decoration: underline; text-underline-offset: 3px; }
+.mac-purchase .mac-checksum, .legal-copy .mac-checksum { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 .mac-checksum code { margin-inline-start: 4px; font-size: 12px; }
 .mac-planned { margin-top: 28px; }
 .mac-planned + .mac-plans { margin-top: 10px; }

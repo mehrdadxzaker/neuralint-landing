@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { persianInkRelease } from "../apps/persian-ink/release";
-import { mac, type MacRelease } from "./mac";
+import { mac, persianModel, type MacRelease } from "./mac";
 
 export const siteOrigin = "https://neuralint.io";
 export type AppSlug = "ava" | "persian-ink" | "persian-swipe" | "trailhead" | "lady" | "linkedfull" | "scrub";
@@ -41,7 +41,7 @@ export const apps: AppInfo[] = [
     schemaType: "SoftwareApplication", image: "/apps/ava/app-icon.png", storeUrl: "",
     available: false, availabilityStatus: "testing", availabilityLabel: "App Store release in preparation", price: 0,
     mac: mac.ava, pricing: mac.ava.pricing,
-    requirements: "A Mac with Apple silicon and macOS 26 or later. The direct download includes the Persian speech model. Available memory and storage can limit processing. Dictation recordings are limited to 29 seconds.",
+    requirements: `A Mac with Apple silicon and macOS 26 or later. Speech recognition requires a separate ${persianModel.size} Persian model download from ${persianModel.host} in Setup & access. Available memory and storage can limit processing. Dictation recordings are limited to 29 seconds.`,
     features: [
       "Record Persian dictation, listen back, edit the transcription, and copy or export the reviewed text.",
       "Import audio or video, edit caption text and timing, and export a transcript, SRT, WebVTT, or captions on supported videos.",
@@ -55,7 +55,7 @@ export const apps: AppInfo[] = [
       "New speech processing requires a license. Purchases and activation are currently closed.",
     ] : [
       "For the direct download, save your private license key before checkout. After payment, enter the key in Avā while connected to the internet.",
-      "Check that the Persian speech model is ready in Setup & access. The Mac App Store version downloads the model from Apple separately.",
+      "Download the Persian speech model in Setup & access. The direct version gets the model from GitHub and the Mac App Store version gets it from Apple.",
       "Record dictation, import a file for captions, or listen to a Mac app. Review the result before saving or exporting.",
     ],
     questions: [

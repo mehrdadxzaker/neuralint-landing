@@ -202,8 +202,9 @@ const compliance = catalog.apps.find(app => app.slug === "compliance");
 const appLines = catalog.apps.filter(app => app.slug !== compliance.slug).map(app =>
   "- [" + app.name + "](" + app.url + "): " + app.description +
   " " + app.pricing + " Status: " + app.availability + "." +
-  (app.availability === "preview" ? " " + app.preview.note + " Purchases and activation are closed. [Review the download warning](" + app.url + "#pricing)." :
-    app.distribution === "direct" ? " [Direct Mac download](" + app.downloadUrl + "). A paid license and online activation are required." :
+  (app.archive ? " " + app.archive.note + " " + app.requirements : "") +
+  (app.availability === "preview" ? " Purchases and activation are closed. [Review the download warning](" + app.url + "#pricing)." :
+    app.distribution === "direct" ? " [Direct Mac download and requirements](" + app.url + "#pricing). A paid license and online activation are required." :
     app.downloadUrl ? " [App Store](" + app.downloadUrl + ")." : " No public download yet.") +
   (app.supportUrl ? " [Setup and support](" + app.supportUrl + "). [Privacy](" + app.privacyUrl + ")." : "")
 ).join("\n");

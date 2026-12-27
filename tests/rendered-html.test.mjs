@@ -394,9 +394,6 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/ava");
       assert.equal(app.purchasesAvailable, false);
       assert.equal(app.activationAvailable, false);
-      assert.match(app.preview.sha256, /^[0-9a-f]{64}$/);
-      assert.ok(section.includes(app.preview.sha256));
-      assert.ok(section.includes(app.preview.size));
       const cta = section.indexOf('href="' + app.downloadUrl + '"');
       assert.ok(cta > 0);
       const notice = section.slice(0, cta);
@@ -405,9 +402,6 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       assert.match(notice, /Paid processing features are unavailable/);
       assert.match(notice, /at your own risk/);
       assert.match(notice, /Keep macOS security protections enabled/);
-      assert.ok(notice.includes(app.preview.note));
-      if (app.preview.signing === "local") assert.match(notice, /locally signed and not notarized/);
-      if (app.preview.signing !== "notarized") assert.match(notice, /macOS may block it/);
       assert.match(section.slice(cta), /Download Avā for Mac/);
       assert.doesNotMatch(support, /Direct downloads and purchases from NeuralInt are coming soon/);
     } else if (app.distribution === "direct") {
@@ -431,6 +425,43 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       assert.doesNotMatch(page + support + JSON.stringify(app), /https:\/\/mac\.neuralint\.io/);
     }
   }
+});
+
+test("Avā discloses signing, both file checksums and separate GitHub model setup in preview and paid releases", async () => {
+  const catalog = await (await render("/apps/catalog.json")).json();
+  const app = catalog.apps.find(a => a.slug === "ava");
+  assert.equal(app.distribution, "direct");
+  assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/ava");
+  const { archive } = app;
+  assert.match(archive.sha256, /^[0-9a-f]{64}$/);
+  assert.equal(archive.size, (archive.bytes / 1e9).toFixed(2) + " GB");
+  assert.equal(archive.format, "ZIP");
+  assert.equal(archive.model.size, "1.63 GB");
+  assert.equal(archive.model.host, "GitHub");
+  assert.equal(archive.model.sha256, "597650e8690ecded26dfb4a0c82038129e5c66ae8fcb83822e67742acbb77faa");
+  const product = await (await render("/apps/ava")).text();
+  const section = product.match(/<section id="pricing"[^>]*>[\s\S]*?<\/section>/)[0];
+  const button = section.indexOf('href="' + app.downloadUrl + '"');
+  assert.ok(button > 0);
+  const warning = section.slice(0, button);
+  assert.ok(warning.includes(archive.note));
+  if (archive.signing === "local") assert.match(warning, /locally signed \(ad hoc\) and not notarized/);
+  if (archive.signing !== "notarized") assert.match(warning, /macOS may block it/);
+  assert.match(warning, /at your own risk/);
+  assert.match(warning, /Keep macOS security protections enabled/);
+  assert.match(warning, /href="\/apps\/ava\/support\/#setup"/);
+  assert.match(section.slice(button), /Download Avā for Mac/);
+  assert.ok(section.includes(archive.size + " " + archive.format));
+  for (const text of [archive.size, archive.sha256, archive.model.sha256]) assert.ok(section.includes(text));
+  const support = await (await render("/apps/ava/support")).text();
+  const privacy = await (await render("/apps/ava/privacy")).text();
+  for (const page of [warning, support, privacy]) {
+    assert.match(page, /1\.63 GB/);
+    assert.match(page, /GitHub/);
+    assert.match(page, /Setup &amp; access/);
+  }
+  assert.ok(support.includes(archive.model.sha256));
+  assert.doesNotMatch(product + support + privacy, /includes the Persian (speech|recognition) model/);
 });
 
 test("Avā keeps App Store restoration separate from direct Mac licenses", async () => {

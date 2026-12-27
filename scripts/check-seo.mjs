@@ -222,17 +222,23 @@ for (const app of catalog.apps) {
   // Do not invent reviews or ratings to qualify for a Google rich result.
   assert.equal(entity.aggregateRating, undefined);
   assert.equal(entity.review, undefined);
-  if (app.slug === "ava" && app.distribution === "direct") {
+  if (app.distribution === "direct") {
     const html = htmlByUrl.get(app.url);
     const button = html.indexOf('href="' + app.downloadUrl + '"');
     assert.ok(button > 0, "Direct installer has a visible link");
     const beforeDownload = html.slice(0, button);
     assert.ok(beforeDownload.includes(app.archive.note), "Show code signing details before downloading");
-    assert.ok(beforeDownload.includes(app.archive.model.host));
-    assert.ok(beforeDownload.includes(app.archive.model.size));
     assert.ok(html.includes(app.archive.sha256));
-    assert.ok(html.includes(app.archive.model.sha256));
-    assert.ok(html.includes('href="/apps/ava/support/#setup"'));
+    assert.ok(html.includes(app.archive.size));
+    if (app.slug === "ava") {
+      assert.ok(beforeDownload.includes(app.archive.model.host));
+      assert.ok(beforeDownload.includes(app.archive.model.size));
+      assert.ok(html.includes(app.archive.model.sha256));
+      assert.ok(html.includes('href="/apps/ava/support/#setup"'));
+    } else {
+      assert.equal(app.archive.model, undefined);
+      assert.doesNotMatch(html, /Model SHA-256/);
+    }
   }
   if (app.availability === "preview") {
     const html = htmlByUrl.get(app.url);

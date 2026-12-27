@@ -25,13 +25,19 @@ export default function ScrubPrivacyPage() {
       <p>Scrub processes storage sizes, tracked file and folder names, running app information, memory readings,
         and listening local TCP port readings. The readings stay on your Mac.</p>
       <p>Scrub stores the latest report, approved folder permissions, and recovery records in its local app container.</p>
+      <p>The direct version stores an activated license key and its most recent verification in macOS Keychain.
+        It sends the product name and license key to NeuralInt for verification. Choose
+        {" "}<strong>Settings → License → Remove key</strong> to remove the key from this Mac.
+        Removing a key does not cancel billing.</p>
     </LegalSection>
     <LegalSection id="folder-access" title="Folder access and recovery">
-      <p>You choose which folders Scrub can access. Scrub checks storage in those folders and cleans verified files
-        in supported cache locations. Select <strong>Forget folder access</strong> in Scrub’s settings to remove the grants.
+      <p>You choose which folders Scrub can access. Scrub checks storage and estimates archive savings locally.
+        Licensed cleanup can move eligible caches or generated folders into Recovery.
+        Select <strong>Forget Cache Folder Access</strong> in Scrub’s settings to remove those cache folder grants.
         You can grant access again to inspect the folders or restore eligible cache files.</p>
-      <p>Scrub keeps staged cache files recoverable for at least three days. Eligible caches may be removed automatically
-        after that window. Staged files occupy storage until removal finishes.</p>
+      <p>Scrub normally keeps staged cache files recoverable for at least three days. You can choose to permanently
+        delete eligible items early. Eligible caches may be removed automatically after the recovery window.
+        Staged files occupy storage until removal finishes. You can restore eligible items without a license.</p>
     </LegalSection>
     <MacLicensePrivacy />
     <LegalSection id="support" title="Support correspondence">

@@ -49,7 +49,8 @@ export default function AppTermsPage() {
         <p>These terms cover direct downloads of <a href="/apps/ava/#pricing">Avā</a> and
           {" "}<a href="/apps/scrub/#pricing">Scrub for AI Agents</a> from NeuralInt outside the Mac App Store.
           Install at your own risk and keep macOS security protections enabled.</p>
-        <p>A paid license covers the selected app. Save the private license key before paying through
+        <p>Features marked as free or included in a preview can be used without a license.
+          A paid license covers the selected app. Save the private license key before paying through
           Stripe. Use it for account access and activation. Both plans require an internet connection for
           activation and periodic license checks. Apple handles App Store purchases separately.</p>
         <p>Checkout shows the amount in USD. Payment is due at purchase with no free trial.

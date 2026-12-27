@@ -383,26 +383,39 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
     assert.match(privacy, /Stripe/);
     assert.ok(section.includes("$" + regular + "</s>"));
     assert.ok(section.replaceAll("<!-- -->", "").includes(discount + "% off"));
+    if (app.archive?.signing === "local") {
+      const link = section.indexOf('href="' + app.downloadUrl + '"');
+      assert.ok(link > 0);
+      assert.match(section.slice(0, link), /locally signed \(ad hoc\) and not notarized\. macOS may block it\. Gatekeeper rejected this build in our checks\./);
+      assert.match(support, /Gatekeeper rejected this build in our checks\./);
+    }
     if (app.availability !== "available") {
       assert.match(section, /Planned pricing/);
       assert.equal(app.offers, undefined);
       assert.doesNotMatch(page + support + JSON.stringify(app), /https:\/\/mac\.neuralint\.io\/(buy|account)\//);
     }
     if (app.availability === "preview") {
-      assert.equal(slug, "ava");
       assert.equal(app.distribution, "direct");
-      assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/ava");
+      assert.equal(app.downloadUrl, "https://mac.neuralint.io/download/" + slug);
       assert.equal(app.purchasesAvailable, false);
       assert.equal(app.activationAvailable, false);
       const cta = section.indexOf('href="' + app.downloadUrl + '"');
       assert.ok(cta > 0);
       const notice = section.slice(0, cta);
       assert.match(notice, /Activation and purchases are not open yet/);
-      assert.match(notice, /open, edit and export existing Avā projects/);
-      assert.match(notice, /Paid processing features are unavailable/);
+      assert.ok(notice.includes(app.archive.note));
+      assert.ok(notice.includes(app.preview.access));
+      if (slug === "ava") {
+        assert.match(notice, /open, edit and export existing Avā projects/);
+        assert.match(notice, /Paid processing features are unavailable/);
+      } else {
+        assert.match(notice, /estimate archive savings for free/);
+        assert.match(notice, /Cleanup and replacing files with archives require a license/);
+        assert.match(notice, /Restore stays available/);
+      }
       assert.match(notice, /at your own risk/);
       assert.match(notice, /Keep macOS security protections enabled/);
-      assert.match(section.slice(cta), /Download Avā for Mac/);
+      assert.ok(section.slice(cta).includes("Download " + (slug === "ava" ? "Avā" : "Scrub") + " for Mac"));
       assert.doesNotMatch(support, /Direct downloads and purchases from NeuralInt are coming soon/);
     } else if (app.distribution === "direct") {
       const base = "https://mac.neuralint.io";
@@ -425,6 +438,28 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       assert.doesNotMatch(page + support + JSON.stringify(app), /https:\/\/mac\.neuralint\.io/);
     }
   }
+});
+
+test("Scrub separates free inspection and restore from paid cleanup, without Avā assets", async () => {
+  const catalog = await (await render("/apps/catalog.json")).json();
+  const scrub = catalog.apps.find(a => a.slug === "scrub");
+  const product = await (await render("/apps/scrub")).text();
+  const support = await (await render("/apps/scrub/support")).text();
+  assert.match(product, /macOS 14 or later on Apple silicon or Intel/);
+  assert.match(support, /Choose Cache Folders…/);
+  assert.match(support, /Allow Folder Access…/);
+  assert.match(support, /Settings → License/);
+  assert.match(support, /restore eligible\s+items from Recovery without a license/);
+  assert.match(support, /Hourly background cleanup is off by default/);
+  assert.doesNotMatch(product + support, /Model SHA-256|Persian model|download\/ava|buy\/ava|account\/ava/);
+  assert.equal(scrub.downloadUrl, "https://mac.neuralint.io/download/scrub");
+  assert.ok(product.includes('href="' + scrub.downloadUrl + '"'));
+  assert.equal(scrub.archive.size, (scrub.archive.bytes / 1e6).toFixed(2) + " MB");
+  assert.ok(product.includes(scrub.archive.size + " " + scrub.archive.format));
+  assert.match(scrub.archive.sha256, /^[0-9a-f]{64}$/);
+  assert.ok(product.includes(scrub.archive.sha256));
+  assert.equal(scrub.archive.model, undefined);
+  assert.ok(product.indexOf(scrub.archive.note) < product.indexOf('href="' + scrub.downloadUrl + '"'));
 });
 
 test("Avā discloses signing, both file checksums and separate GitHub model setup in preview and paid releases", async () => {

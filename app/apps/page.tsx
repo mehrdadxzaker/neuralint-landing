@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 const capabilities: Record<string, string[]> = {
   ava: ["Apple silicon · macOS 26+", "Local speech recognition", "File and live captions"],
-  scrub: ["macOS 14+", "Cache recovery", "Local scans"],
+  scrub: ["Apple silicon or Intel · macOS 14+", "Local scans"],
   "persian-ink": ["Apple Pencil", "Offline after setup", "US$1.99 once"],
   "persian-swipe": ["Persian swipe typing", "On-device learning", "No Full Access"],
   trailhead: ["Focus timer", "Screen Time", "Live Activities"],

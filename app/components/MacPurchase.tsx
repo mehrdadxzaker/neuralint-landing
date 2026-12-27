@@ -9,11 +9,12 @@ export default function MacPurchase({ name, system, release }: {
   return <section id="pricing" className="mac-purchase" aria-label={name + " direct download and pricing"}>
     {archive && <div className="mac-notice" id="download-warning">
       <h2>{preview ? "Activation and purchases are not open yet" : "Before you buy"}</h2>
-      <p>{preview ? preview.access : "Check that the app opens on your Mac before paying. A paid license is required for processing."}</p>
+      <p>{preview ? preview.access : "Check that the app opens on your Mac before paying. " +
+        (release.slug === "scrub" ? "A paid license unlocks cleanup and archive replacement." : "A paid license is required for processing.")}</p>
       <p>{archive.note} Download directly from NeuralInt outside the Mac App Store at your own risk.
         Keep macOS security protections enabled.</p>
-      <p>Speech recognition requires a separate {archive.model.size} Persian model download
-        from {archive.model.host} in <a href={"/apps/" + release.slug + "/support/#setup"}>Setup &amp; access</a>.</p>
+      {archive.model && <p>Speech recognition requires a separate {archive.model.size} Persian model download
+        from {archive.model.host} in <a href={"/apps/" + release.slug + "/support/#setup"}>Setup &amp; access</a>.</p>}
     </div>}
     <div className="mac-download">
       {downloadUrl
@@ -29,10 +30,10 @@ export default function MacPurchase({ name, system, release }: {
     {archive
       ? <>
           <p className="mac-checksum">App SHA-256 <code>{archive.sha256}</code></p>
-          <p className="mac-checksum">Model SHA-256 <code>{archive.model.sha256}</code></p>
+          {archive.model && <p className="mac-checksum">Model SHA-256 <code>{archive.model.sha256}</code></p>}
         </>
       : <p>Installing {name} directly from NeuralInt outside the Mac App Store is at your own risk.
-          Keep macOS security protections enabled. You need a paid license to use the app.</p>}
+          Keep macOS security protections enabled. A license is required for paid features.</p>}
 
     {!release.ready && <h2 className="mac-planned">Planned pricing</h2>}
     <div className="mac-plans">

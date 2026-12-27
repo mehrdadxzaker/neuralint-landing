@@ -5,12 +5,13 @@ export function MacLicenseHelp({ release }: { release: MacRelease }) {
   return <LegalSection id="direct-mac" title="Direct download and billing">
     {release.preview ? <p>Activation and purchases are not open yet. {release.preview.access}</p>
       : !release.ready && <p>Direct downloads and purchases from NeuralInt are coming soon.</p>}
-    {release.archive && <p>{release.archive.note} <a href={"/apps/" + release.slug + "/#pricing"}>Review the download and checksums</a>.</p>}
+    {release.archive && <p>{release.archive.note} <a href={"/apps/" + release.slug + "/#pricing"}>Review the download details</a>.</p>}
     <p>The direct version comes from NeuralInt outside the Mac App Store. Install it at your own risk.
       If macOS blocks the app, keep security protections enabled and contact support.</p>
     {!release.ready && <h3>When purchases open</h3>}
-    <p>Save your private license key before you pay through Stripe. After payment, use that key in the app
-      to activate your purchase. Connect to the internet for activation and periodic license checks.</p>
+    <p>Save your private license key before you pay through Stripe. After payment, enter that key
+      {release.slug === "scrub" ? " in Settings → License" : " in the app"} to activate your purchase.
+      Connect to the internet for activation and periodic license checks.</p>
     <p>{release.accountUrl
       ? <a href={release.accountUrl}>Manage your license and billing</a>
       : "Your NeuralInt account page will let you manage your license and billing"}.

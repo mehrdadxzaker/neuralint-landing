@@ -421,15 +421,24 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       const base = "https://mac.neuralint.io";
       assert.equal(app.availability, "available");
       assert.equal(app.downloadUrl, base + "/download/" + slug);
+      const cta = section.indexOf('href="' + app.downloadUrl + '"');
+      assert.ok(cta > 0);
+      const notice = section.slice(0, cta);
+      assert.ok(notice.includes("Try opening " + (slug === "ava" ? "Avā" : "Scrub") + " before checkout"));
+      assert.match(notice, /If macOS blocks it, do not pay/);
+      assert.match(notice, /at your own risk/);
+      assert.match(notice, /Keep macOS security protections enabled/);
+      assert.match(notice, slug === "ava" ? /New speech processing requires a license/ : /Cleanup and replacing files with archives require a license/);
+      assert.match(support, /Make sure the app opens on your Mac before checkout/);
       assert.deepEqual(app.offers, [
         { term: "monthly", priceUSD: Number(monthly), url: base + "/buy/" + slug + "/monthly" },
         { term: "once", priceUSD: Number(once), url: base + "/buy/" + slug + "/once" },
       ]);
-      for (const href of [app.downloadUrl, ...app.offers.map(o => o.url), base + "/account/" + slug]) {
-        assert.ok(section.includes('href="' + href + '"'));
+      for (const href of [...app.offers.map(o => o.url), base + "/account/" + slug]) {
+        assert.ok(section.indexOf('href="' + href + '"') > cta);
       }
       assert.ok(support.includes('href="' + base + '/account/' + slug + '"'));
-      assert.doesNotMatch(section, /coming soon/);
+      assert.doesNotMatch(section, /coming soon|not open yet|Planned pricing/);
     } else {
       assert.equal(app.availability, "testing");
       assert.equal(app.downloadUrl, null);

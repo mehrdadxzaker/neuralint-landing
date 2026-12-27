@@ -9,7 +9,7 @@ export function MacLicenseHelp({ release }: { release: MacRelease }) {
     <p>The direct version comes from NeuralInt outside the Mac App Store. Install it at your own risk.
       If macOS blocks the app, keep security protections enabled and contact support.</p>
     {!release.ready && <h3>When purchases open</h3>}
-    <p>Save your private license key before you pay through Stripe. After payment, enter that key
+    <p>Make sure the app opens on your Mac before checkout. Save your private license key before you pay through Stripe. After payment, enter that key
       {release.slug === "scrub" ? " in Settings → License" : " in the app"} to activate your purchase.
       Connect to the internet for activation and periodic license checks.</p>
     <p>{release.accountUrl

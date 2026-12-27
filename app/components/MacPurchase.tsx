@@ -8,11 +8,14 @@ export default function MacPurchase({ name, system, release }: {
   const { plans, archive, preview, downloadUrl, comparison, accountUrl } = release;
   return <section id="pricing" className="mac-purchase" aria-label={name + " direct download and pricing"}>
     {archive && <div className="mac-notice" id="download-warning">
-      <h2>{preview ? "Activation and purchases are not open yet" : "Before you buy"}</h2>
-      <p>{preview ? preview.access : "Check that the app opens on your Mac before paying. " +
-        (release.slug === "scrub" ? "A paid license unlocks cleanup and archive replacement." : "A paid license is required for processing.")}</p>
+      <h2>{preview ? "Activation and purchases are not open yet" : "Try opening " + name + " before checkout"}</h2>
+      {preview ? <p>{preview.access}</p> : <p>Download the app and make sure it opens on your Mac.
+        {" "}<strong>If macOS blocks it, do not pay.</strong></p>}
       <p>{archive.note} Download directly from NeuralInt outside the Mac App Store at your own risk.
         Keep macOS security protections enabled.</p>
+      {release.ready && <p>{release.slug === "scrub"
+        ? "Inspection, archive estimates and restoring eligible items are free. Cleanup and replacing files with archives require a license."
+        : "You can open, edit and export existing Avā projects for free. New speech processing requires a license."}</p>}
       {archive.model && <p>Speech recognition requires a separate {archive.model.size} Persian model download
         from {archive.model.host} in <a href={"/apps/" + release.slug + "/support/#setup"}>Setup &amp; access</a>.</p>}
     </div>}
@@ -48,7 +51,7 @@ export default function MacPurchase({ name, system, release }: {
           <small>{plan.term === "monthly" ? "per month" : "once"}</small>
         </div>
         <p>{plan.term === "monthly" ? "Renews monthly until you cancel." : "One payment with no renewal."}</p>
-        {plan.url && <a className="button secondary" href={plan.url}>
+        {plan.url && <a className="button secondary" href={plan.url} aria-describedby="download-warning">
           {plan.term === "monthly" ? "Subscribe monthly" : "Buy once"} <span aria-hidden="true">↗</span>
         </a>}
       </div>)}

@@ -21,7 +21,7 @@ type Archive = {
 };
 const releases = {
   ava: {
-    ready: false, showComparison: true, monthly: 833, once: 17499, regular: 24999,
+    ready: true, showComparison: true, monthly: 833, once: 17499, regular: 24999,
     archive: {
       signing: "local",
       size: "1.28 GB", bytes: 1281780751, format: "ZIP",
@@ -33,7 +33,7 @@ const releases = {
     },
   },
   scrub: {
-    ready: false, showComparison: true, monthly: 499, once: 9900, regular: 12000,
+    ready: true, showComparison: true, monthly: 499, once: 9900, regular: 12000,
     archive: {
       signing: "local",
       size: "3.84 MB", bytes: 3840603, format: "ZIP",

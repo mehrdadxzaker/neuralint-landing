@@ -54,7 +54,8 @@ export const apps: AppInfo[] = [
       "Open an existing Avā project, edit it, then save or export your work.",
       "New speech processing requires a license. Purchases and activation are currently closed.",
     ] : [
-      "For the direct download, save your private license key before checkout. After payment, enter the key in Avā while connected to the internet.",
+      "Download Avā and make sure it opens on your Mac before checkout. If macOS blocks it, keep security protections enabled and contact support.",
+      "Save your private license key before paying. After payment, enter the key in Avā while connected to the internet.",
       "Download the Persian speech model in Setup & access. The direct version gets the model from GitHub and the Mac App Store version gets it from Apple.",
       "Record dictation, import a file for captions, or listen to a Mac app. Review the result before saving or exporting.",
     ],

@@ -6,10 +6,14 @@ export default function MacPurchase({ name, system, release }: {
   release: MacRelease;
 }) {
   const { plans, archive, preview, downloadUrl, comparison, accountUrl } = release;
+  const notarized = archive?.signing === "notarized";
   return <section id="pricing" className="mac-purchase" aria-label={name + " direct download and pricing"}>
     {archive && <div className="mac-notice" id="download-warning">
-      <h2>{preview ? "Activation and purchases are not open yet" : "Try opening " + name + " before checkout"}</h2>
-      {preview ? <p>{preview.access}</p> : <p>Download the app and make sure it opens on your Mac.
+      <h2>{preview ? "Activation and purchases are not open yet" : notarized ? "Install " + name + " on your Mac" : "Try opening " + name + " before checkout"}</h2>
+      {preview ? <p>{preview.access}</p> : notarized
+        ? <p>Unzip the download, drag {name} to Applications and open it before you pay.
+          {release.slug === "scrub" && " Look for the brush in your menu bar."}</p>
+        : <p>Download the app and make sure it opens on your Mac.
         {" "}<strong>If macOS blocks it, do not pay.</strong></p>}
       <p>{archive.note} Download directly from NeuralInt outside the Mac App Store at your own risk.
         Keep macOS security protections enabled.</p>

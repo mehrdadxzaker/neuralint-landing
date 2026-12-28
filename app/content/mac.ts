@@ -23,9 +23,9 @@ const releases = {
   ava: {
     ready: true, showComparison: true, monthly: 833, once: 17499, regular: 24999,
     archive: {
-      signing: "local",
-      size: "1.28 GB", bytes: 1281780751, format: "ZIP",
-      sha256: "252658d5fc84a94b26c67f89cedfc8b7d4349e4f8f75b7f46e6acfee8d0cc386",
+      signing: "notarized",
+      size: "1.28 GB", bytes: 1281768743, format: "ZIP",
+      sha256: "168256050083a2321fac6804d6d64424f10e01553cc360b6c3ae0676962b1388",
       model: persianModel,
     } satisfies Archive,
     preview: {
@@ -35,9 +35,9 @@ const releases = {
   scrub: {
     ready: true, showComparison: true, monthly: 499, once: 9900, regular: 12000,
     archive: {
-      signing: "local",
-      size: "3.84 MB", bytes: 3840603, format: "ZIP",
-      sha256: "2972e3421a3b37f1d932f88f306e8d0548a827e8f17d4f021a817330745a5a98",
+      signing: "notarized",
+      size: "3.84 MB", bytes: 3842375, format: "ZIP",
+      sha256: "1271afd39b6c902b0c8673fed0f383aaaebe557173b30bc3b66af08cf39c1c44",
     } satisfies Archive,
     preview: {
       access: "Inspect folders, caches and large files, check memory and listening ports, and estimate archive savings for free. Cleanup and replacing files with archives require a license. Restore stays available.",

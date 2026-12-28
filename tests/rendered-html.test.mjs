@@ -389,6 +389,14 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       assert.match(section.slice(0, link), /locally signed \(ad hoc\) and not notarized\. macOS may block it\. Gatekeeper rejected this build in our checks\./);
       assert.match(support, /Gatekeeper rejected this build in our checks\./);
     }
+    if (app.archive?.signing === "notarized") {
+      const link = section.indexOf('href="' + app.downloadUrl + '"');
+      assert.ok(link > 0);
+      for (const text of [section.slice(0, link), support, app.archive.note]) {
+        assert.match(text, /signed with Developer ID and notarized by Apple/);
+        assert.doesNotMatch(text, /Gatekeeper rejected|not notarized|locally signed/);
+      }
+    }
     if (app.availability !== "available") {
       assert.match(section, /Planned pricing/);
       assert.equal(app.offers, undefined);
@@ -424,8 +432,14 @@ test("Mac direct releases keep each app's prices, checkout and license links sep
       const cta = section.indexOf('href="' + app.downloadUrl + '"');
       assert.ok(cta > 0);
       const notice = section.slice(0, cta);
-      assert.ok(notice.includes("Try opening " + (slug === "ava" ? "Avā" : "Scrub") + " before checkout"));
-      assert.match(notice, /If macOS blocks it, do not pay/);
+      if (app.archive.signing === "notarized") {
+        assert.match(notice, /Unzip the download/);
+        assert.match(notice, /to Applications and open it before you pay/);
+        if (slug === "scrub") assert.match(notice, /brush in your menu bar/);
+      } else {
+        assert.ok(notice.includes("Try opening " + (slug === "ava" ? "Avā" : "Scrub") + " before checkout"));
+        assert.match(notice, /If macOS blocks it, do not pay/);
+      }
       assert.match(notice, /at your own risk/);
       assert.match(notice, /Keep macOS security protections enabled/);
       assert.match(notice, slug === "ava" ? /New speech processing requires a license/ : /Cleanup and replacing files with archives require a license/);

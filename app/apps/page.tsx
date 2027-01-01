@@ -11,7 +11,7 @@ import { BrandMark, SiteMobileMenu } from "../components/SiteNavigation";
 import DestinationIcon from "../components/DestinationIcon";
 
 const title = "Persian keyboards, business compliance and everyday apps";
-const description = "Explore NeuralInt apps for Persian typing and dictation, focus and family routines. Try 11 free U.S. business compliance checks in your browser.";
+const description = "Explore NeuralInt apps for Persian typing, scanning and dictation, focus and family routines. Try 11 free U.S. business compliance checks in your browser.";
 export const metadata: Metadata = {
   alternates: { canonical: "/apps/" }, title, description,
   openGraph: { title, description, url: "https://neuralint.io/apps/", type: "website" },
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 const capabilities: Record<string, string[]> = {
   ava: ["Apple silicon · macOS 26+", "Local speech recognition", "File and live captions"],
   scrub: ["Apple silicon or Intel · macOS 14+", "Local scans"],
+  "persian-scan": ["iPhone & iPad", "Offline OCR", "Searchable PDFs"],
   "persian-ink": ["Apple Pencil", "Offline after setup", "US$1.99 once"],
   "persian-swipe": ["Persian swipe typing", "On-device learning", "No Full Access"],
   trailhead: ["Focus timer", "Screen Time", "Live Activities"],

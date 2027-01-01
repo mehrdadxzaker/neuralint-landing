@@ -20,7 +20,7 @@ type SectionLink = {
 
 type AppLegalPageProps = {
   app?: NeuralIntApp;
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
   lede: string;
   updated: string;
@@ -120,7 +120,7 @@ export function LegalSection({
   children,
 }: {
   id: string;
-  title: string;
+  title: ReactNode;
   children: ReactNode;
 }) {
   return (

@@ -210,7 +210,7 @@ const appLines = catalog.apps.filter(app => app.slug !== compliance.slug).map(ap
 ).join("\n");
 await writeFile(path.join(outputDir, "llms.txt"),
   "# NeuralInt\n\n> Neural Intelligence Labs builds focused apps and researches AI agent environments.\n\n" +
-  "Compare Persian handwriting with swipe typing, build focused work sessions, set up parent-initiated family announcements, or explore fashion search. Read requirements, paid-feature limits and release status before choosing an installation link. App Store prices vary by country; a free download does not imply that every feature is free.\n\n" +
+  "Scan printed Persian, compare handwriting with swipe typing, build focused work sessions, set up parent-initiated family announcements, or explore fashion search. Read requirements, paid-feature limits and release status before choosing an installation link. App Store prices vary by country; a free download does not imply that every feature is free.\n\n" +
   "## Apps\n\n" + appLines + "\n\n" +
   "## U.S. business compliance\n\n" +
   "- [" + compliance.name + "](" + compliance.url + ") helps businesses track selected federal and state regulatory changes and turn a review into an action plan. " +

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { persianScanRelease } from "../apps/persian-scan/release";
 import { persianInkRelease } from "../apps/persian-ink/release";
 import { mac, persianModel, type MacRelease } from "./mac";
 
 export const siteOrigin = "https://neuralint.io";
-export type AppSlug = "ava" | "persian-ink" | "persian-swipe" | "trailhead" | "lady" | "linkedfull" | "scrub";
+export type AppSlug = "ava" | "persian-ink" | "persian-swipe" | "persian-scan" | "trailhead" | "lady" | "linkedfull" | "scrub";
 export type AppInfo = {
   slug: AppSlug;
   name: string;
@@ -90,6 +91,30 @@ export const apps: AppInfo[] = [
     features: ["Swipe or tap to write Persian", "Half-space, word suggestions, and a sliding spacebar cursor", "On-device learning from words and corrections", "Guided setup and a practice keyboard"],
     steps: ["Install Persian Swipe and follow its keyboard setup.", "Select Persian Swipe with the globe key in a supported text field.", "Trace a word and lift to insert it, or type with taps."],
     questions: [], hasLocalPolicies: true,
+  },
+  {
+    slug: "persian-scan", name: "Persian Scan", listingName: "Persian Scan",
+    accentLabel: "Printed Persian to editable text",
+    description: "Copy Persian text from photos, screenshots and PDFs. Read a page, pick a few lines or make a searchable PDF, all on your iPhone or iPad.",
+    category: "ProductivityApplication", operatingSystem: "iOS 17 or iPadOS 17 or later",
+    image: "/apps/persian-scan/app-icon.jpg", storeUrl: persianScanRelease.appStoreUrl,
+    available: persianScanRelease.publicDownloadAvailable, price: persianScanRelease.priceUSD,
+    availabilityLabel: persianScanRelease.pendingLabel, availabilityStatus: "testing",
+    pricing: persianScanRelease.publicDownloadAvailable
+      ? `US$${persianScanRelease.priceUSD} once. No subscription. Regional prices vary.`
+      : `Planned price of US$${persianScanRelease.priceUSD} once. No subscription. Regional prices may vary.`,
+    requirements: "An iPhone running iOS 17 or later, or an iPad running iPadOS 17 or later. The camera is optional. The app includes both recognition models.",
+    features: [
+      "Offline Persian (Farsi) OCR for printed pages, photos, screenshots and PDFs",
+      "Right-to-left editing and line selection in the order you tap",
+      "Local search, text files and searchable PDF export",
+    ],
+    steps: [
+      "Scan a page or choose a screenshot, photo or PDF.",
+      "Check the text against the original. Tap individual lines to copy a passage.",
+      "Copy the text, save on this device or export a file.",
+    ],
+    questions: [], hasLocalPolicies: true, hasReviewGuide: false,
   },
   {
     slug: "trailhead", name: "Trailhead", listingName: "Trailhead: Deep Focus",
@@ -195,6 +220,7 @@ export function appMetadata(app: AppInfo): Metadata {
     ava: "Avā — Persian Dictation and Captions for Mac",
     "persian-ink": "Persian Ink — Offline Persian Handwriting Keyboard",
     "persian-swipe": "Persian Swipe — Offline Farsi Keyboard for iPhone & iPad",
+    "persian-scan": "Persian Scan — Offline Farsi OCR for iPhone & iPad",
     trailhead: "Trailhead — Focus Timer & Screen Time App Blocker",
     lady: "Lady — Family Routine Reminders & Speaker Announcements",
     linkedfull: "LinkedFull — AI Fashion Search & Virtual Try-On",
@@ -203,6 +229,7 @@ export function appMetadata(app: AppInfo): Metadata {
   const title = titles[app.slug];
   const searchDescriptions: Partial<Record<AppSlug, string>> = {
     "persian-swipe": "Swipe or tap to type Persian on iPhone and iPad. Offline Farsi keyboard with نیم‌فاصله, suggestions and local learning. US$1.99 once. No Full Access required.",
+    "persian-scan": "Scan printed Persian with offline OCR on iPhone and iPad. Copy Farsi text from screenshots, photos and PDFs or save a searchable PDF.",
     "persian-ink": "Write Persian with Apple Pencil on iPad. Review handwriting recognition and insert text in supported apps. Offline after setup. US$1.99 once, no subscription.",
   };
   const description = searchDescriptions[app.slug] ?? app.description;

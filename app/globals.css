@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./apps/persian-ink/marketing.css";
 @import "./persian-keyboards/marketing.css";
+@import "./apps/persian-scan/marketing.css";
 
 :root {
   --ink: #171913;

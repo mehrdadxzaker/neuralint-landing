@@ -1,0 +1,152 @@
+.app-legal-site.app-persian-scan {
+  --app-accent: #076459;
+  --app-accent-soft: rgb(34 139 114 / 13%);
+}
+:root[data-theme="dark"] .app-legal-site.app-persian-scan {
+  --app-accent: #91edcf;
+  --app-accent-soft: rgb(25 185 148 / 13%);
+}
+.app-directory-card.app-persian-scan { --app-card-accent: #0c806d; }
+.app-persian-scan .legal-heading:has(.scan-intro) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(310px, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr;
+  align-items: center;
+  max-width: none;
+  column-gap: clamp(28px, 6vw, 108px);
+}
+.app-persian-scan .legal-main:has(.scan-intro) { padding-top: clamp(34px, 3.5vw, 50px); }
+.app-persian-scan .legal-heading:has(.scan-intro) .eyebrow { align-self: end; margin-bottom: 28px; gap: 18px; }
+.app-persian-scan .legal-heading:has(.scan-intro) .eyebrow::before { display: none; }
+.scan-identity { display: grid; gap: 7px; line-height: 1.4; }
+.scan-identity strong {
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.1;
+}
+.app-persian-scan .legal-heading:has(.scan-intro) h1 {
+  font-size: clamp(48px, 5.36vw, 78px);
+  text-wrap: balance;
+  line-height: 1;
+}
+.scan-logo {
+  display: block;
+  width: clamp(60px, 5.3vw, 76px);
+  height: auto;
+  border-radius: 23%;
+  box-shadow: 0 6px 17px rgb(0 0 0 / 13%);
+}
+.app-persian-scan .legal-heading:has(.scan-intro) .legal-lede {
+  max-width: 32em;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.app-persian-scan .legal-heading:has(.scan-intro) .legal-meta { align-self: start; }
+.scan-fa { font-family: "Persian Ink Vazirmatn", Tahoma, sans-serif; font-size: 18px; line-height: 2; }
+.scan-intro .scan-fa {
+  margin: 11px 0 22px;
+  color: var(--app-accent);
+  font-size: clamp(20px, 2.1vw, 28px);
+  text-align: left;
+}
+.scan-intro .scan-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 50px;
+  border-radius: 4px;
+  padding: 12px 21px;
+  background: var(--app-accent);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+}
+.scan-sample:focus-visible, .scan-preview input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.scan-availability { margin-top: 24px; color: var(--copy); font-size: 15px; line-height: 1.6; }
+.scan-availability p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.scan-preview {
+  grid-column: 2;
+  grid-row: 1 / 6;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  width: clamp(244px, min(25vw, 32vh), 334px);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.scan-preview::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1320/2868;
+  border-radius: 12% / 5.6%;
+  box-shadow: 0 0 0 5px #181e1d, 0 0 0 7px #89908b, 0 18px 48px rgb(0 22 16 / 22%);
+  pointer-events: none;
+  content: "";
+}
+.scan-preview label { flex: 1; min-width: 0; cursor: pointer; }
+.scan-preview label:first-of-type { padding-top: calc(217.273% + 32px); }
+.scan-preview input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.scan-preview span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  border-bottom: 2px solid var(--line);
+}
+.scan-preview span[lang="fa"] { font-family: "Persian Ink Vazirmatn", Tahoma, sans-serif; font-size: 17px; }
+.scan-preview input:checked + span { border-color: var(--app-accent); color: var(--app-accent); font-weight: 650; }
+.scan-preview label:hover span { color: var(--ink); }
+.scan-preview img {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  top: 0;
+  left: 0;
+  border-radius: 12% / 5.6%;
+  cursor: default;
+}
+.scan-preview input:checked ~ img { display: block; }
+.scan-tablet { width: min(100%, 505px); margin: 32px auto; }
+.scan-tablet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 8px solid #181e1d;
+  outline: 1px solid #89908b;
+  border-radius: 6% / 4.5%;
+}
+.scan-tablet figcaption { margin-top: 14px; color: var(--muted); font-size: 13px; }
+@media (max-width: 800px) {
+  .app-persian-scan .legal-heading:has(.scan-intro) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .app-persian-scan .legal-heading:has(.scan-intro) h1 { font-size: clamp(37px, 10.6vw, 68px); }
+  .scan-preview { grid-column: 1; grid-row: auto; margin: 40px auto 0; width: min(82%, 295px); }
+  .scan-intro .scan-fa { text-align: start; width: fit-content; }
+  .scan-logo { width: 60px; }
+}
+@media (max-width: 480px) {
+  .persian-apps-banner .persian-banner-links { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .persian-banner-links > .persian-language-link { justify-self: start; }
+}

@@ -89,6 +89,7 @@ test("homepage projects use real app icons, local product links and the Open Rad
   for (const [slug, image] of [
     ["persian-ink", "app-icon-calligraphy.jpg"],
     ["persian-swipe", "app-icon-calligraphy.jpg"],
+    ["persian-scan", "app-icon.jpg"],
     ["trailhead", "app-icon.jpg"], ["lady", "app-icon.jpg"],
     ["linkedfull", "app-icon.jpg"],
   ]) {
@@ -543,4 +544,49 @@ test("Avā keeps App Store restoration separate from direct Mac licenses", async
   assert.match(privacyPage, /Send audio and dub/);
   assert.match(privacyPage, /OpenAI API data controls/);
   assert.match(privacyPage, /mailto:mehrdadz@neuralint.io/);
+});
+
+test("Persian Scan has a local sample, working product pages and an honest release state", async () => {
+  const [home, directory, product, support, privacy, catalog] = await Promise.all(
+    ["/", "/apps", "/apps/persian-scan", "/apps/persian-scan/support", "/apps/persian-scan/privacy", "/apps/catalog.json"]
+      .map(async path => {
+        const response = await render(path);
+        assert.equal(response.status, 200, path);
+        return response.text();
+      }),
+  );
+  const entry = JSON.parse(catalog).apps.find(app => app.slug === "persian-scan");
+  assert.ok(entry);
+  assert.equal(entry.url, "https://neuralint.io/apps/persian-scan/");
+  for (const html of [home, directory]) {
+    assert.ok(html.includes("/apps/persian-scan/app-icon.jpg"));
+    assert.ok(html.includes('href="/apps/persian-scan/"'));
+  }
+  for (const html of [product, support]) {
+    assert.ok(html.includes('href="/apps/persian-scan/reading-circle.pdf"'));
+    assert.match(html, /US\$2\.99/);
+    assert.ok(html.includes('href="/apps/persian-scan/privacy/"'));
+    if (entry.availability === "available") {
+      assert.ok(html.includes('href="https://apps.apple.com/app/id6855272361"'));
+    } else {
+      assert.equal(entry.downloadUrl, null);
+      assert.equal(entry.priceUSD, null);
+      assert.match(html, /App Store release in preparation/);
+      assert.doesNotMatch(html, /apps\.apple\.com\/.*id6855272361/);
+    }
+  }
+  assert.match(product, /Offline OCR · iPhone/);
+  assert.match(product, /lang="fa"/);
+  assert.equal((product.match(/name="scan-view"/g) ?? []).length, 3);
+  assert.match(product, /\/apps\/persian-scan\/ipad\.webp/);
+  assert.match(support, /mailto:mehrdadz@neuralint\.io/);
+  assert.match(privacy, /collects no data through Persian Scan/);
+  assert.match(privacy, /excluded from backups/);
+  assert.doesNotMatch(product, /persian-scan\/review/);
+  const sample = await readFile("public/apps/persian-scan/reading-circle.pdf");
+  assert.equal(sample.subarray(0, 5).toString(), "%PDF-");
+  for (const name of ["select", "text", "farsi", "ipad"]) {
+    const image = await readFile("public/apps/persian-scan/" + name + ".webp");
+    assert.equal(image.subarray(8, 12).toString(), "WEBP");
+  }
 });

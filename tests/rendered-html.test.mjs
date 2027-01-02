@@ -576,6 +576,15 @@ test("Persian Scan has a local sample, working product pages and an honest relea
     }
   }
   assert.match(product, /Offline OCR · iPhone/);
+  const shareUrl = "https://neuralint.io/apps/persian-scan/share.jpg";
+  assert.ok(product.includes('property="og:image" content="' + shareUrl + '"'));
+  assert.ok(product.includes('property="og:image:width" content="1200"'));
+  assert.ok(product.includes('property="og:image:height" content="630"'));
+  assert.ok(product.includes('name="twitter:card" content="summary_large_image"'));
+  assert.ok(product.includes('name="twitter:image" content="' + shareUrl + '"'));
+  assert.equal(entry.image, "https://neuralint.io/apps/persian-scan/app-icon.jpg");
+  const art = await readFile("public/apps/persian-scan/share.jpg");
+  assert.deepEqual([...art.subarray(0, 3)], [0xff, 0xd8, 0xff]);
   assert.match(product, /lang="fa"/);
   assert.equal((product.match(/name="scan-view"/g) ?? []).length, 3);
   assert.match(product, /\/apps\/persian-scan\/ipad\.webp/);

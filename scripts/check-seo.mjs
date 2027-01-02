@@ -218,6 +218,17 @@ for (const app of catalog.apps) {
   assert.equal(entity.name, app.name);
   assert.equal(entity.operatingSystem, app.operatingSystem);
   assert.equal(entity.image, app.image);
+  if (app.slug === "persian-scan") {
+    const tags = metaTags(htmlByUrl.get(app.url));
+    const media = (name) => tags.filter(t => (t.property ?? t.name) === name).map(t => t.content);
+    for (const field of ["og:image", "twitter:image"]) assert.deepEqual(media(field), [app.url + "share.jpg"]);
+    assert.deepEqual(media("og:image:width"), ["1200"]);
+    assert.deepEqual(media("og:image:height"), ["630"]);
+    assert.deepEqual(media("twitter:card"), ["summary_large_image"]);
+    assert.match(media("og:image:alt")[0], /Persian Scan/);
+    assert.deepEqual(media("twitter:image:alt"), media("og:image:alt"));
+    await access(path.join(root, "apps/persian-scan/share.jpg"));
+  }
   assert.equal(entity.publisher["@id"], origin + "/#organization");
   // Do not invent reviews or ratings to qualify for a Google rich result.
   assert.equal(entity.aggregateRating, undefined);

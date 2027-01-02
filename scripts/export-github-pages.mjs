@@ -106,16 +106,33 @@ function makeStatic(html, route) {
   const app = catalog.apps.find(app => route.source === "/apps/" + app.slug || route.source.startsWith("/apps/" + app.slug + "/"));
   const isKeyboardGuide = route.source === "/fa" || route.source === "/persian-keyboards" || /\/(?:fa\/)?guides\/persian-/.test(route.source);
   const guideApp = route.source.endsWith("/persian-handwriting-ipad") ? catalog.apps.find(app => app.slug === "persian-ink") : null;
-  const image = app?.image ?? guideApp?.image ?? (isKeyboardGuide ? "https://neuralint.io/apps/persian-swipe/app-icon-calligraphy.jpg" : "https://neuralint.io/og.webp");
+  // Only a product's own large preview belongs here. A policy page can inherit the site's image.
+  const cardImage = pageMeta(completeDocument, "og:image");
+  const wideCard = app?.url === canonical && cardImage?.startsWith(canonical)
+    && pageMeta(completeDocument, "twitter:card") === "summary_large_image";
+  const icon = app?.image ?? guideApp?.image ?? (isKeyboardGuide
+    ? "https://neuralint.io/apps/persian-swipe/app-icon-calligraphy.jpg"
+    : "https://neuralint.io/og.webp");
+  const iconAlt = app || guideApp ? (app ?? guideApp).name + " app icon"
+    : isKeyboardGuide ? "Persian Swipe" : "Neural Intelligence Labs";
+  const image = wideCard ? cardImage : icon;
+  const alt = wideCard ? pageMeta(completeDocument, "og:image:alt") ?? iconAlt : iconAlt;
   const escape = value => value.replace(/"/g, "&quot;");
   const social = {
     "og:title": title, "og:description": description, "og:url": canonical,
     "og:type": "website", "og:site_name": "Neural Intelligence Labs", "og:image": image,
-    "og:image:alt": app || guideApp ? (app ?? guideApp).name + " app icon" : isKeyboardGuide ? "Persian Swipe" : "Neural Intelligence Labs",
+    "og:image:alt": alt,
     "og:locale": route.language === "fa" ? "fa_IR" : "en_US",
-    "twitter:card": app || isKeyboardGuide ? "summary" : "summary_large_image",
+    "twitter:card": !wideCard && (app || isKeyboardGuide) ? "summary" : "summary_large_image",
     "twitter:title": title, "twitter:description": description, "twitter:image": image,
   };
+  if (wideCard) {
+    social["twitter:image:alt"] = alt;
+    for (const key of ["og:image:width", "og:image:height"]) {
+      const value = pageMeta(completeDocument, key);
+      if (value) social[key] = value;
+    }
+  }
   const socialTags = Object.entries(social).map(([key, value]) =>
     '<meta ' + (key.startsWith("og:") ? "property" : "name") + '="' + key + '" content="' + escape(value) + '"/>'
   ).join("");

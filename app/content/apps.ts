@@ -14,6 +14,7 @@ export type AppInfo = {
   category: string;
   operatingSystem: string;
   image: string;
+  shareCard?: { url: string; width: number; height: number; alt: string };
   storeUrl: string;
   mac?: MacRelease;
   available: boolean;
@@ -98,6 +99,10 @@ export const apps: AppInfo[] = [
     description: "Copy Persian text from photos, screenshots and PDFs. Read a page, pick a few lines or make a searchable PDF, all on your iPhone or iPad.",
     category: "ProductivityApplication", operatingSystem: "iOS 17 or iPadOS 17 or later",
     image: "/apps/persian-scan/app-icon.jpg", storeUrl: persianScanRelease.appStoreUrl,
+    shareCard: {
+      url: "/apps/persian-scan/share.jpg", width: 1200, height: 630,
+      alt: "Persian Scan for iPhone and iPad. Three lines highlighted on a Persian reading circle invitation, ready to copy.",
+    },
     available: persianScanRelease.publicDownloadAvailable, price: persianScanRelease.priceUSD,
     availabilityLabel: persianScanRelease.pendingLabel, availabilityStatus: "testing",
     pricing: persianScanRelease.publicDownloadAvailable
@@ -233,10 +238,14 @@ export function appMetadata(app: AppInfo): Metadata {
     "persian-ink": "Write Persian with Apple Pencil on iPad. Review handwriting recognition and insert text in supported apps. Offline after setup. US$1.99 once, no subscription.",
   };
   const description = searchDescriptions[app.slug] ?? app.description;
+  const image = app.shareCard ?? { url: app.image, alt: app.name + " app icon" };
   return {
     title: { absolute: title + " | NeuralInt" }, description, alternates: { canonical: appUrl(app) },
-    openGraph: { title, description, url: appUrl(app), type: "website", images: [{ url: app.image, alt: app.name + " app icon" }] },
-    twitter: { card: "summary", title, description, images: [app.image] },
+    openGraph: { title, description, url: appUrl(app), type: "website", images: [image] },
+    twitter: {
+      card: app.shareCard ? "summary_large_image" : "summary", title, description,
+      images: app.shareCard ? [app.shareCard] : [app.image],
+    },
   };
 }
 
